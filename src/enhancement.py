@@ -238,3 +238,30 @@ def save_enhancement_results(results: Dict[str, np.ndarray],
 def _validate_kernel_size(kernel_size: int) -> None:
     if not isinstance(kernel_size, int) or kernel_size <= 0 or kernel_size % 2 == 0:
         raise ValueError("kernel_size must be a positive odd integer")
+
+
+def numpy_box_blur_valid(image, kernel_size=3):
+    """Cell-24 box blur with edge padding, preserving the notebook algorithm."""
+    image = np.asarray(image, dtype=np.float64)
+    k = int(kernel_size)
+    if k < 1 or k % 2 == 0:
+        raise ValueError("kernel_size must be a positive odd integer")
+    pad = k // 2
+    padded = np.pad(image, ((pad, pad), (pad, pad)), mode="edge")
+    out = np.zeros_like(image, dtype=np.float64)
+    for y in range(image.shape[0]):
+        for x in range(image.shape[1]):
+            out[y, x] = padded[y:y+k, x:x+k].mean()
+    return out
+
+
+def numpy_box_blur_reflect(image, k=3):
+    """Cell-51 box blur with reflect padding, preserving the notebook algorithm."""
+    x = np.asarray(image, dtype=np.float64)
+    p = k // 2
+    xp = np.pad(x, ((p, p), (p, p)), mode="reflect")
+    out = np.zeros_like(x)
+    for r in range(x.shape[0]):
+        for c in range(x.shape[1]):
+            out[r, c] = xp[r:r+k, c:c+k].mean()
+    return out

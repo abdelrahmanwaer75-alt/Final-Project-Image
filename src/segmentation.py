@@ -38,7 +38,8 @@ def edge_responses(gray):
     Return the five edge responses implemented in the final notebook cell 47.
     Responses are float32 magnitude/intensity arrays, not binary masks.
     """
-    x = to_gray_uint8(gray).astype(np.float32)
+    source = np.asarray(gray)
+    x = (source if source.ndim == 2 else to_gray_uint8(source)).astype(np.float32)
     rx = cv2.filter2D(x, -1, np.array([[1, 0], [0, -1]], np.float32))
     ry = cv2.filter2D(x, -1, np.array([[0, 1], [-1, 0]], np.float32))
     kx = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], np.float32)
@@ -158,3 +159,108 @@ def compare_thresholds(gray, ground_truth, metrics_fn=None, iou_fn=None):
             row["IoU"] = iou_fn(gt, pred)
         rows.append(row)
     return rows
+
+
+# Classical crack-segmentation methods used in the final notebook.
+def baseline_1(gray):
+    """Global inverse threshold at 127 (notebook Baseline 1)."""
+    gray = to_gray_uint8(gray)
+    _, pred = cv2.threshold(gray, 127, 1, cv2.THRESH_BINARY_INV)
+    return pred.astype(np.uint8)
+
+
+def baseline_2(gray):
+    """Otsu inverse threshold followed by 3x3 opening (Baseline 2)."""
+    gray = to_gray_uint8(gray)
+    _, pred = cv2.threshold(gray, 0, 1, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    kernel = np.ones((3, 3), np.uint8)
+    return cv2.morphologyEx(pred, cv2.MORPH_OPEN, kernel).astype(np.uint8)
+
+
+def pipeline_a(gray):
+    """CLAHE + Gaussian blur + adaptive threshold + 3x3 closing."""
+    gray = to_gray_uint8(gray)
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(gray)
+    blurred = cv2.GaussianBlur(enhanced, (5, 5), 0)
+    pred = cv2.adaptiveThreshold(
+        blurred, 1, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY_INV, 31, 5
+    )
+    return cv2.morphologyEx(pred, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+
+
+def pipeline_b(gray, c_value=33, median_size=5, clahe_clip=3.0,
+               block_size=31, use_closing=True):
+    """Median + CLAHE + adaptive threshold, with optional closing."""
+    gray = to_gray_uint8(gray)
+    median = cv2.medianBlur(gray, median_size) if median_size > 1 else gray.copy()
+    clahe = cv2.createCLAHE(clipLimit=clahe_clip, tileGridSize=(8, 8))
+    enhanced = clahe.apply(median)
+    pred = cv2.adaptiveThreshold(
+        enhanced, 1, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY_INV, block_size, c_value
+    )
+    if use_closing:
+        pred = cv2.morphologyEx(pred, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
+    return pred.astype(np.uint8)
+
+
+def pipeline_c(gray, kernel_size=9):
+    """Black-hat enhancement + Otsu threshold + 3x3 elliptical closing."""
+    gray = to_gray_uint8(gray)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel_size, kernel_size))
+    blackhat = cv2.morphologyEx(gray, cv2.MORPH_BLACKHAT, kernel)
+    _, pred = cv2.threshold(blackhat, 0, 1, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    cleanup = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    return cv2.morphologyEx(pred, cv2.MORPH_CLOSE, cleanup).astype(np.uint8)
+
+
+def pipeline_b_ablation(gray, variant):
+    """Ablation variants from the notebook; variant names are kept unchanged."""
+    gray = to_gray_uint8(gray)
+    median = cv2.medianBlur(gray, 5)
+    clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8))
+    enhanced = clahe.apply(median)
+    if variant == "no_median":
+        enhanced = clahe.apply(gray)
+    if variant == "no_clahe":
+        enhanced = median
+    pred = cv2.adaptiveThreshold(
+        enhanced, 1, cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY_INV, 31, 33
+    )
+    if variant == "no_closing":
+        return pred.astype(np.uint8)
+    if variant == "otsu_instead_adaptive":
+        _, pred = cv2.threshold(
+            enhanced, 0, 1, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU
+        )
+    return cv2.morphologyEx(
+        pred, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)
+    ).astype(np.uint8)
+
+
+def run_pipeline_rgb(image_rgb, method="Baseline 1"):
+    """Run a named notebook segmentation method on an RGB image."""
+    image_rgb = np.asarray(image_rgb, dtype=np.uint8)
+    if image_rgb.ndim != 3 or image_rgb.shape[2] != 3:
+        raise ValueError("image_rgb must be an RGB image with 3 channels")
+    gray = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2GRAY)
+    methods = {
+        "Baseline 1": baseline_1,
+        "Baseline 2": baseline_2,
+        "Pipeline A": pipeline_a,
+        "Pipeline B (C=33)": lambda x: pipeline_b(x, c_value=33),
+        "Pipeline C": pipeline_c,
+    }
+    if method not in methods:
+        raise ValueError(f"Unknown method: {method}")
+    pred = (np.asarray(methods[method](gray)) > 0).astype(np.uint8)
+    measurement = {
+        "crack_pixel_count": int(pred.sum()),
+        "crack_area_fraction": float(pred.mean()),
+        "image_height": int(pred.shape[0]),
+        "image_width": int(pred.shape[1]),
+    }
+    return pred, measurement
