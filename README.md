@@ -63,3 +63,14 @@ The notebook expects the dataset at `/content/drive/MyDrive/concrete_project/dat
 
 ### Quick source-module check
 From the repository root, run `python -m unittest discover -s tests -v` to execute the synthetic smoke tests. These tests check imports, binary-mask handling, segmentation output shapes, and core metrics; they do not replace a full run against the Concrete400 dataset.
+
+
+## Local workflow (VS Code)
+
+1. Install dependencies with `python -m pip install -r requirements.txt`.
+2. Extract the Concrete400 dataset so the folders are `data/dataset/images` and `data/dataset/masks`.
+3. Open the project folder in VS Code and select the Python environment containing the requirements.
+4. Run `notebooks/01_image_analysis.ipynb` for dataset exploration and image-processing examples.
+5. Run `notebooks/02_results.ipynb` for Development evaluation, ablation, held-out Test evaluation, failure analysis, and experiment exports.
+
+The notebooks import processing and evaluation functions from `src/`. Generated CSV files, JSON metadata, and the final comparison plot are saved under `experiments/`. Dataset files and generated experiment outputs are not committed by default.

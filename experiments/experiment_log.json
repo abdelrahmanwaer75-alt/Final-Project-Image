@@ -1,0 +1,14 @@
+{
+  "project": "CSE281 Concrete Crack Detection and Segmentation",
+  "dataset": "Concrete400 segmentation subset",
+  "total_images": 379,
+  "development_images": 265,
+  "test_images": 114,
+  "split_seed": 42,
+  "mask_threshold": 127,
+  "selected_by_development": "Baseline 1",
+  "python": "3.12.1",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5",
+  "test_evaluation_policy": "Held-out Test set used for final reporting only; no tuning on Test."
+}
