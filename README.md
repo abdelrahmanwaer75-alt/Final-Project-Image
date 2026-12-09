@@ -118,11 +118,13 @@ The segmentation methods are evaluated using:
 Final-Project-Image/
 │
 ├── app/
+│   └── app.py
 │
 ├── archive/
 │   └── Concrete_Crack_Final_original_no_outputs.ipynb
 │
 ├── configs/
+│   └── default.json
 │
 ├── data/
 │   ├── README.md
@@ -154,12 +156,15 @@ Final-Project-Image/
 │   ├── evaluate.py
 │   ├── frequency.py
 │   ├── metrics.py
+│   ├── pipeline.py
+│   ├── run_pipeline.py
 │   ├── morphology.py
 │   ├── restoration.py
 │   └── segmentation.py
 │
 ├── tests/
-│   └── test_src_smoke.py
+│   ├── test_src_smoke.py
+│   └── test_pipeline.py
 │
 ├── .gitignore
 ├── README.md
@@ -178,6 +183,8 @@ Final-Project-Image/
 | `morphology.py` | Morphological image operations |
 | `metrics.py` | Segmentation evaluation metrics |
 | `evaluate.py` | Evaluation and comparison utilities |
+| `pipeline.py` | Unified image-processing entry point and result overlay |
+| `run_pipeline.py` | Command-line interface for running segmentation |
 
 ## 6. Experimental Results
 
@@ -254,7 +261,35 @@ Then open:
 
 Run the notebook cells to explore the image analysis, experiments, and evaluation results.
 
-## 8. Running Tests
+
+## 8. Running the Demo App
+
+Launch the desktop interface from the project root:
+
+```bash
+python app/app.py
+```
+
+Choose an image, select one of the five existing segmentation methods, and click
+**Run Crack Detection**. The predicted binary mask and red-highlighted overlay are
+saved in `app/outputs/`. On Windows, the saved images open automatically.
+
+The highlighted pixels are algorithm predictions and are not a professional
+structural safety assessment.
+
+### Run from the Command Line
+
+```bash
+python -m src.run_pipeline path/to/concrete_image.jpg --method "Baseline 1"
+```
+
+Optional arguments:
+
+- `--method`: `Baseline 1`, `Baseline 2`, `Pipeline A`, `Pipeline B (C=33)`,
+  or `Pipeline C`.
+- `--output`: output directory (default: `app/outputs`).
+
+## 9. Running Tests
 
 The project includes basic tests for important source-code functionality.
 
@@ -264,7 +299,7 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-## 9. Reproducibility
+## 10. Reproducibility
 
 To support reproducibility:
 
@@ -273,7 +308,7 @@ To support reproducibility:
 - Experiment results are saved in the `experiments/` directory.
 - The dataset download script checks whether the dataset is already available before downloading it again.
 
-## 10. Team and Course Information
+## 11. Team and Course Information
 
 **Course:** CSE281 - Digital Image Processing
 
@@ -281,7 +316,7 @@ To support reproducibility:
 
 **Project:** Concrete Crack Detection and Segmentation
 
-## 11. References
+## 12. References
 
 1. Le, Hoai Nam, et al. "Concrete400: A Multi-Task Pixel-Level Crack Dataset from Urban Infrastructure in Vietnam." Data in Brief (2026). https://doi.org/10.1016/j.dib.2026.113246
 

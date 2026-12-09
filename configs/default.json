@@ -1,0 +1,13 @@
+{
+    "window_title": "Concrete Crack Detection",
+    "default_method": "Baseline 1",
+    "available_methods": [
+        "Baseline 1",
+        "Baseline 2",
+        "Pipeline A",
+        "Pipeline B (C=33)",
+        "Pipeline C"
+    ],
+    "overlay_alpha": 0.45,
+    "output_directory": "app/outputs"
+}
