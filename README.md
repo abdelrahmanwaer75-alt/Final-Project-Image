@@ -1,20 +1,66 @@
 # Concrete Crack Detection and Segmentation
 
-## Project Overview
-A Digital Image Processing project for detecting and segmenting cracks in concrete images using classical image-processing techniques.
+A Digital Image Processing project for detecting and segmenting cracks in concrete surfaces using classical image processing techniques.
 
-The project uses traditional image-processing methods and does not rely on Machine Learning or Deep Learning models.
+The project is developed using Python, NumPy, and OpenCV as part of the CSE281 Digital Image Processing course at Alamein International University.
 
-## Dataset
-- Dataset: Concrete400
-- Total images: 379
-- Image dimensions: 512 × 512
-- Development set: 265 images
-- Test set: 114 images
+## 1. Project Overview
 
-**Note:** The dataset is not included in this repository. Download and extract it locally before running the notebooks.
+Concrete cracks can affect the safety and durability of buildings and infrastructure. Detecting these cracks from images can help identify damaged areas and support maintenance decisions.
 
-Expected dataset structure:
+The goal of this project is to analyze concrete images and detect crack regions using classical image processing techniques.
+
+The project focuses on:
+
+- Image analysis and preprocessing.
+- Image enhancement and restoration.
+- Spatial and frequency-domain processing.
+- Image segmentation.
+- Morphological operations.
+- Quantitative evaluation using segmentation metrics.
+
+This project uses traditional image processing methods rather than deep learning models.
+
+## 2. Dataset
+
+The project uses the **Concrete400** dataset.
+
+**Dataset information:**
+- 379 concrete images.
+- 379 corresponding pixel-level binary masks.
+- Image resolution: 512 × 512 pixels.
+- Images and masks are used for crack segmentation.
+- The dataset is publicly available under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
+
+**Dataset source:**
+
+https://zenodo.org/records/21193945
+
+**DOI:** https://doi.org/10.5281/zenodo.21193945
+
+### Dataset Split
+
+The project uses a custom seeded split:
+
+| Split | Number of Images |
+|---|---:|
+| Development | 265 |
+| Test | 114 |
+| Total | 379 |
+
+The split uses random seed 42.
+
+The raw dataset is not included in this GitHub repository because of its size. It can be downloaded using the provided script.
+
+### Downloading the Dataset
+
+After cloning the repository and installing the requirements, run:
+
+```bash
+python data/download_dataset.py
+```
+
+The script downloads and extracts the dataset into:
 
 ```text
 data/
@@ -23,75 +69,224 @@ data/
     └── masks/
 ```
 
-## Project Structure
+If the dataset already exists and is complete, the script detects it and skips downloading it again.
+
+For more information, see `data/README.md`.
+
+## 3. Image Processing Techniques
+
+The project explores several classical image processing techniques:
+
+### Image Enhancement
+- Contrast enhancement.
+- Histogram-based enhancement.
+- Image sharpening.
+
+### Image Restoration
+- Noise reduction.
+- Smoothing filters.
+- Restoration techniques.
+
+### Frequency-Domain Processing
+- Discrete Fourier Transform (DFT).
+- Frequency spectrum analysis.
+- Frequency-domain filtering.
+
+### Segmentation
+- Global thresholding.
+- Otsu thresholding.
+- Adaptive thresholding.
+- Different segmentation approaches.
+
+### Morphological Operations
+- Erosion.
+- Dilation.
+- Opening.
+- Closing.
+
+### Evaluation
+The segmentation methods are evaluated using:
+
+- Intersection over Union (IoU).
+- Precision.
+- Recall.
+- F1-score.
+
+## 4. Project Structure
 
 ```text
 Final-Project-Image/
-├── Milestone/
+│
+├── app/
+│
 ├── archive/
+│   └── Concrete_Crack_Final_original_no_outputs.ipynb
+│
 ├── configs/
+│
 ├── data/
+│   ├── README.md
+│   └── download_dataset.py
+│
 ├── experiments/
+│   ├── ablation_study_results.csv
+│   ├── development_method_summary.csv
+│   ├── experiment_log.json
+│   ├── final_test_iou_comparison.png
+│   ├── processing_times.csv
+│   ├── smoothing_kernel_sweep.csv
+│   ├── test_failure_analysis_worst20.csv
+│   └── test_method_summary.csv
+│
+├── Milestone 1 _Image.pdf
+├── Milestone 2 _Image.pdf
+├── Milestone 3 _Image.pdf
+│
 ├── notebooks/
 │   ├── 01_image_analysis.ipynb
 │   └── 02_results.ipynb
+│
+├── report/
+│
 ├── src/
+│   ├── data.py
+│   ├── enhancement.py
+│   ├── evaluate.py
+│   ├── frequency.py
+│   ├── metrics.py
+│   ├── morphology.py
+│   ├── restoration.py
+│   └── segmentation.py
+│
 ├── tests/
+│   └── test_src_smoke.py
+│
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## Main Techniques
-- Image Enhancement
-- Noise Removal and Restoration
-- Frequency Domain Filtering
-- Image Segmentation
-- Morphological Operations
-- Performance Evaluation
+## 5. Source Code Modules
 
-## Source Modules
-Reusable implementations are organized inside `src/`:
+| Module | Description |
+|---|---|
+| `data.py` | Dataset loading and data preparation |
+| `enhancement.py` | Image enhancement techniques |
+| `restoration.py` | Image restoration and noise reduction |
+| `frequency.py` | Frequency-domain processing |
+| `segmentation.py` | Crack segmentation methods |
+| `morphology.py` | Morphological image operations |
+| `metrics.py` | Segmentation evaluation metrics |
+| `evaluate.py` | Evaluation and comparison utilities |
 
-- `data.py`: Dataset loading, splitting, and validation.
-- `enhancement.py`: Image enhancement and spatial filtering.
-- `restoration.py`: Noise generation and image restoration.
-- `frequency.py`: Frequency-domain filters.
-- `segmentation.py`: Segmentation baselines and pipelines.
-- `morphology.py`: Morphological operations and component processing.
-- `metrics.py`: MSE, PSNR, IoU, Precision, Recall, and F1-score.
-- `evaluate.py`: Evaluation and comparison utilities.
+## 6. Experimental Results
 
-## Running the Project
+The following table presents the final test-set results.
 
-1. Install the required dependencies:
+| Method | Mean IoU | Precision | Recall | F1-score |
+|---|---:|---:|---:|---:|
+| Baseline 1 | 0.1322 | 0.1779 | 0.7803 | 0.2172 |
+| Pipeline B (C=33) | 0.1088 | 0.1717 | 0.4782 | 0.1868 |
+| Baseline 2 | 0.0809 | 0.0827 | 0.8826 | 0.1450 |
+| Pipeline C | 0.0483 | 0.0547 | 0.6847 | 0.0863 |
+| Pipeline A | 0.0480 | 0.0491 | 0.8336 | 0.0906 |
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+### Main Observations
 
-2. Place the dataset in `data/dataset/` using the structure shown above.
+- Baseline 1 achieved the highest Mean IoU on the test set.
+- Pipeline B achieved the second-highest Mean IoU.
+- The methods show different precision and recall trade-offs.
+- High recall does not necessarily mean accurate segmentation, since false positive pixels can reduce precision and IoU.
+- The results demonstrate that more complex processing does not always produce better segmentation.
 
-3. Open the project folder in VS Code and select the Python environment containing the dependencies.
+The results are reported as measured, including the limitations of the evaluated methods.
 
-4. Run the notebooks in order:
-   - `01_image_analysis.ipynb`: Dataset exploration and image-processing analysis.
-   - `02_results.ipynb`: Method evaluation, ablation study, test evaluation, failure analysis, and experiment results.
+## 7. Installation and Setup
 
-## Running Tests
+### Requirements
 
-From the repository root, run:
+- Python 3
+- NumPy
+- OpenCV
+- Matplotlib
+- Pandas
+- SciPy
+- Jupyter Notebook
+
+The required package versions are listed in `requirements.txt`.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/abdelrahmanwaer75-alt/Final-Project-Image.git
+```
+
+### Enter the Project Directory
+
+```bash
+cd Final-Project-Image
+```
+
+### Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Download the Dataset
+
+```bash
+python data/download_dataset.py
+```
+
+### Run the Notebooks
+
+Start Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Then open:
+
+1. `notebooks/01_image_analysis.ipynb`
+2. `notebooks/02_results.ipynb`
+
+Run the notebook cells to explore the image analysis, experiments, and evaluation results.
+
+## 8. Running Tests
+
+The project includes basic tests for important source-code functionality.
+
+Run:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The test suite includes synthetic smoke tests for the source modules and segmentation functionality.
+## 9. Reproducibility
 
-## Experiments
-Selected experiment summaries, CSV files, JSON metadata, and comparison plots are included in the `experiments/` directory.
+To support reproducibility:
 
-## Project Status
-The core implementation, experiments, and notebook evaluations have been completed for the Image Processing course project.
+- The custom dataset split uses random seed 42.
+- Package versions are specified in `requirements.txt`.
+- Experiment results are saved in the `experiments/` directory.
+- The dataset download script checks whether the dataset is already available before downloading it again.
 
-## Team
-Developed as a team project for the Image Processing course.س
+## 10. Team and Course Information
+
+**Course:** CSE281 - Digital Image Processing
+
+**University:** Alamein International University
+
+**Project:** Concrete Crack Detection and Segmentation
+
+## 11. References
+
+1. Le, Hoai Nam, et al. "Concrete400: A Multi-Task Pixel-Level Crack Dataset from Urban Infrastructure in Vietnam." Data in Brief (2026). https://doi.org/10.1016/j.dib.2026.113246
+
+2. Concrete400 Dataset. Zenodo. https://zenodo.org/records/21193945
+
+## Project Repository
+
+https://github.com/abdelrahmanwaer75-alt/Final-Project-Image
