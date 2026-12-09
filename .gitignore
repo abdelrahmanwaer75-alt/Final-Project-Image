@@ -19,6 +19,8 @@ env/
 # Dataset and generated data
 data/*
 !data/.gitkeep
+!data/README.md
+!data/download_dataset.py
 
 # Generated outputs
 outputs/
