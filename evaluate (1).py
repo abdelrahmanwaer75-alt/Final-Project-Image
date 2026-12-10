@@ -1,7 +1,4 @@
 # evaluate.py - Evaluation metrics and connected-component measurements
-# =====================================================================
-
-
 
 import numpy as np
 import cv2
@@ -18,9 +15,8 @@ __all__ = [
 ]
 
 
-# --------------------------------------------------------------------------
 # Input handling
-# --------------------------------------------------------------------------
+
 def to_binary_mask(mask):
     """Return a 2-D uint8 mask with values {0, 1} (any value > 0 becomes 1).
     """
@@ -45,9 +41,9 @@ def _check_same_shape(a, b):
         raise ValueError(f"Shape mismatch: {a.shape} vs {b.shape}.")
 
 
-# --------------------------------------------------------------------------
+
 # Metrics (same definitions as in the notebook)
-# --------------------------------------------------------------------------
+
 def calculate_mse(original, processed):
     """Mean squared error between two images of the same shape."""
     original = np.asarray(original, dtype=np.float64)
@@ -77,8 +73,7 @@ def confusion_counts(ground_truth, prediction):
 
 
 def calculate_iou(ground_truth, prediction):
-    """Intersection over Union of two binary masks (symmetric).
-    """
+    """Intersection over Union of two binary masks (symmetric). """
     gt = _as_bool(ground_truth)
     pred = _as_bool(prediction)
     _check_same_shape(gt, pred)
@@ -89,8 +84,7 @@ def calculate_iou(ground_truth, prediction):
 
 
 def calculate_metrics(ground_truth, prediction):
-    """Return (precision, recall, f1) for a predicted mask.
-    """
+    """Return (precision, recall, f1) for a predicted mask. """
     tp, fp, fn, _ = confusion_counts(ground_truth, prediction)
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
@@ -99,8 +93,7 @@ def calculate_metrics(ground_truth, prediction):
 
 
 def crack_area_ratio(mask, percent=True):
-    """Crack-area ratio = crack pixels / total pixels (x 100 if percent=True).
-    """
+    """Crack-area ratio = crack pixels / total pixels (x 100 if percent=True)."""
     m = to_binary_mask(mask)
     if m.size == 0:
         return 0.0
@@ -108,12 +101,13 @@ def crack_area_ratio(mask, percent=True):
     return fraction * 100.0 if percent else fraction
 
 
-# --------------------------------------------------------------------------
+
 # Connected-component measurements
-# --------------------------------------------------------------------------
+
+
 def label_components(mask, connectivity=8):
-    """Label connected foreground components.
-    """
+    Label connected foreground components.
+
     if connectivity not in (4, 8):
         raise ValueError("connectivity must be 4 or 8.")
     return cv2.connectedComponentsWithStats(
@@ -123,8 +117,7 @@ def label_components(mask, connectivity=8):
 
 def measure_components(mask, connectivity=8, min_area=1):
 
-    """Measure every object (connected component) in a predicted binary mask.
-    """
+    """Measure every object (connected component) in a predicted binary mask. """
     num, _, stats, centroids = label_components(mask, connectivity)
     objects = []
     for i in range(1, num):
@@ -199,9 +192,9 @@ def draw_bounding_boxes(image, mask, color=(255, 0, 0), thickness=1,
     return out
 
 
-# --------------------------------------------------------------------------
+
 # Evaluate predicted masks against ground truth
-# --------------------------------------------------------------------------
+
 def evaluate_masks(ground_truth, prediction, connectivity=8, min_area=1):
     """Evaluate ONE predicted mask. Returns a dict of metrics and measurements.
 
@@ -248,9 +241,9 @@ def evaluate_dataset(ground_truths, predictions, names=None,
     return rows, summary
 
 
-# --------------------------------------------------------------------------
+
 # Self-test:  python evaluate.py
-# --------------------------------------------------------------------------
+
 def _self_test():
     # Hand-worked examples from Milestone 2, section 5.2
     assert abs(calculate_iou([1, 1, 0, 0], [1, 0, 1, 0]) - 1 / 3) < 1e-12
