@@ -1,5 +1,4 @@
 # morphology.py - Morphological operations for binary crack masks
-# ================================================================
 
 import numpy as np
 import cv2
@@ -10,7 +9,7 @@ try:
         count_objects, crack_area_ratio,
     )
 except ImportError:
-    # Allows pasting evaluate.py into an earlier notebook cell instead of importing it.
+   
     if "count_objects" not in globals():
         raise ImportError("evaluate.py must be in the same folder as morphology.py "
                           "(or run its code in an earlier cell).")
@@ -36,9 +35,9 @@ _SHAPE_CODES = {
 }
 
 
-# --------------------------------------------------------------------------
+
 # Structuring element
-# --------------------------------------------------------------------------
+
 def get_structuring_element(shape="rect", size=3):
     """Return a size x size structuring element (uint8 array of 0/1).
 
@@ -55,9 +54,9 @@ def get_structuring_element(shape="rect", size=3):
     return cv2.getStructuringElement(_SHAPE_CODES[key], (int(size), int(size)))
 
 
-# --------------------------------------------------------------------------
+
 # Basic operations
-# --------------------------------------------------------------------------
+
 def erosion(mask, size=3, shape="rect", iterations=1):
     """Binary erosion: thins cracks and removes very thin / small parts."""
     kernel = get_structuring_element(shape, size)
@@ -110,20 +109,11 @@ def apply_operation(mask, operation, size=3, shape="rect", iterations=1):
                                  iterations=iterations)
 
 
-# --------------------------------------------------------------------------
+
 # Hole filling and small-object removal
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------------------
 def fill_holes(mask, max_hole_area=None):
     """Fill holes (background regions completely surrounded by foreground).
-
-    A hole is a background region that cannot reach the image border through
-    4-connected background pixels (same definition as
-    scipy.ndimage.binary_fill_holes).
-
-    max_hole_area : None (default) fills every hole. If an integer is given,
-        only holes with at most that many pixels are filled. This is useful
-        for crack masks: a big hole enclosed by a crack network is usually a
-        concrete block, not crack, and should stay background.
     """
     m = to_binary_mask(mask)
     h, w = m.shape
@@ -168,13 +158,6 @@ remove_small_components = remove_small_objects
 def refine_mask(mask, close_size=3, close_shape="rect", fill=True,
                 max_hole_area=None, min_area=8, connectivity=8):
     """Clean a PREDICTED mask: closing -> hole filling -> small-object removal.
-
-    close_size    : size of the closing structuring element; None or 0 skips closing.
-    close_shape   : "rect", "ellipse" or "cross".
-    fill          : fill holes (see fill_holes; use max_hole_area to limit it).
-    min_area      : remove objects smaller than this; 0 or 1 skips removal.
-    Closing comes first so that gaps are bridged before objects are measured
-    by area; small isolated false detections are removed last.
     """
     out = to_binary_mask(mask)
     if close_size:
@@ -187,9 +170,9 @@ def refine_mask(mask, close_size=3, close_shape="rect", fill=True,
     return out
 
 
-# --------------------------------------------------------------------------
+
 # Structuring-element comparison (works on predicted masks)
-# --------------------------------------------------------------------------
+# -------------------------------------------------------------------------
 _FLOAT_KEYS = ("IoU", "Precision", "Recall", "F1",
                "Crack_pixels", "Area_percent", "Objects")
 
@@ -267,7 +250,7 @@ def compare_structuring_elements_dataset(pred_masks, gt_masks=None,
     return result
 
 
-# --------------------------------------------------------------------------
+
 # Figures (matplotlib is imported only when these are called)
 # --------------------------------------------------------------------------
 def plot_structuring_element_comparison(pred_mask, gt_mask=None,
@@ -336,7 +319,7 @@ def show_operations(mask, size=3, shape="rect", gt_mask=None,
     return fig
 
 
-# --------------------------------------------------------------------------
+
 # Self-test:  python morphology.py
 # --------------------------------------------------------------------------
 def _demo_mask():
@@ -344,12 +327,12 @@ def _demo_mask():
     m = np.zeros((128, 128), np.uint8)
     pts = np.array([[5, 10], [40, 40], [64, 70], [120, 110]], np.int32)
     cv2.polylines(m, [pts], False, 1, thickness=3)
-    m[38:46, 36:46] = 0                                  # break in the crack
-    m[100, 20] = m[20, 100] = m[60, 110] = 1             # isolated 1-pixel specks
-    m[90:93, 30:33] = 1                                  # 3x3 speck (9 px)
-    cv2.circle(m, (90, 30), 12, 1, 2)                    # ring: encloses a big hole
+    m[38:46, 36:46] = 0                                  
+    m[100, 20] = m[20, 100] = m[60, 110] = 1             
+    m[90:93, 30:33] = 1                                  
+    cv2.circle(m, (90, 30), 12, 1, 2)                   
     m[80:84, 80:84] = 1
-    m[81, 81] = 0                                        # blob with a 1-pixel hole
+    m[81, 81] = 0                                        
     return m
 
 
@@ -384,15 +367,15 @@ def _self_test():
     gapped[8:11, 20:38] = 1
     assert count_objects(gapped) == 2
     assert count_objects(closing(gapped, 5, "rect")) == 1
-    assert count_objects(opening(gapped, 5, "rect")) == 0     # 3-px line < 5x5 element
+    assert count_objects(opening(gapped, 5, "rect")) == 0     
 
     # 4. Hole filling: same result as scipy (when installed) on random masks
-    assert m[30, 90] == 0 and fill_holes(m)[30, 90] == 1   # ring interior filled
-    assert m[81, 81] == 0 and fill_holes(m)[81, 81] == 1   # 1-pixel hole filled
+    assert m[30, 90] == 0 and fill_holes(m)[30, 90] == 1   
+    assert m[81, 81] == 0 and fill_holes(m)[81, 81] == 1   
     ring_only = np.zeros((64, 64), np.uint8)
     cv2.circle(ring_only, (32, 32), 15, 1, 2)
     assert fill_holes(ring_only)[32, 32] == 1
-    assert fill_holes(ring_only, max_hole_area=10)[32, 32] == 0   # big hole kept
+    assert fill_holes(ring_only, max_hole_area=10)[32, 32] == 0   
     assert fill_holes(ring_only, max_hole_area=10_000)[32, 32] == 1
     try:
         from scipy import ndimage as ndi
@@ -404,7 +387,7 @@ def _self_test():
     except ImportError:
         pass
     border_touch = np.zeros((10, 10), np.uint8)
-    border_touch[0, :] = 1                               # foreground in the corner
+    border_touch[0, :] = 1                               
     border_touch[:, 0] = 1
     assert np.array_equal(fill_holes(border_touch), border_touch)
 
@@ -419,13 +402,13 @@ def _self_test():
     for a in (1, 2, 8, 10, 50):
         assert np.array_equal(remove_small_objects(m, a), notebook_version(m, a))
     assert remove_small_components is remove_small_objects
-    assert remove_small_objects(m, 8)[100, 20] == 0       # 1-pixel speck removed
-    assert remove_small_objects(m, 8)[91, 31] == 1        # 9-pixel speck kept
+    assert remove_small_objects(m, 8)[100, 20] == 0       
+    assert remove_small_objects(m, 8)[91, 31] == 1        
 
     # 6. refine_mask on a predicted mask
     refined = refine_mask(m, close_size=3, min_area=10)
-    assert refined[100, 20] == 0 and refined[91, 31] == 0   # specks gone
-    assert refined[81, 81] == 1                              # tiny hole filled
+    assert refined[100, 20] == 0 and refined[91, 31] == 0  
+    assert refined[81, 81] == 1                             
     assert refined.dtype == np.uint8
     assert np.array_equal(refine_mask(m, close_size=None, fill=False, min_area=0),
                           to_binary_mask(m))
