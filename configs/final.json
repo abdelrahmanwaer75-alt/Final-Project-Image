@@ -1,0 +1,13 @@
+{
+  "dataset": "Concrete400",
+  "selection_split": "Development",
+  "selection_metric": "mean IoU",
+  "selected_method": "Baseline 1",
+  "method_parameters": {
+    "threshold": 127,
+    "polarity": "dark cracks"
+  },
+  "development_mean_iou": 0.16455911660078443,
+  "seed": 42,
+  "mask_threshold": 127
+}

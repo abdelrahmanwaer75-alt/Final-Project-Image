@@ -46,9 +46,13 @@ def download_dataset():
             "Please check it before downloading."
         )
 
+    downloaded_here = not ZIP_PATH.exists()
     try:
-        print("Downloading Concrete400...")
-        urlretrieve(ZENODO_URL, ZIP_PATH)
+        if downloaded_here:
+            print("Downloading Concrete400...")
+            urlretrieve(ZENODO_URL, ZIP_PATH)
+        else:
+            print(f"Using existing archive: {ZIP_PATH}")
 
         TEMP_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -57,12 +61,12 @@ def download_dataset():
 
             image_files = [
                 n for n in names
-                if n.startswith("Segmentation/Image/")
+                if "/Segmentation/Image/" in n
                 and n.lower().endswith(".jpg")
             ]
             mask_files = [
                 n for n in names
-                if n.startswith("Segmentation/Masks/")
+                if "/Segmentation/Masks/" in n
                 and n.lower().endswith(".jpg")
             ]
 
@@ -79,8 +83,13 @@ def download_dataset():
             }:
                 raise ValueError("Image and mask filenames do not match.")
 
+            root_prefix = image_files[0].split("Segmentation/")[0]
             for name in image_files + mask_files:
-                archive.extract(name, TEMP_DIR)
+                normalized = name.removeprefix(root_prefix)
+                target = TEMP_DIR / normalized
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(name) as source_file, target.open("wb") as target_file:
+                    shutil.copyfileobj(source_file, target_file)
 
         source = TEMP_DIR / "Segmentation"
 
@@ -102,7 +111,7 @@ def download_dataset():
         if TEMP_DIR.exists():
             shutil.rmtree(TEMP_DIR)
 
-        if ZIP_PATH.exists():
+        if downloaded_here and ZIP_PATH.exists():
             ZIP_PATH.unlink()
 
 

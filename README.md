@@ -118,23 +118,48 @@ The segmentation methods are evaluated using:
 Final-Project-Image/
 │
 ├── app/
-│   └── app.py
+│   ├── app.py
+│   └── server.py
+│
+├── frontend/
+│   ├── app.js
+│   ├── index.html
+│   └── styles.css
 │
 ├── archive/
 │   └── Concrete_Crack_Final_original_no_outputs.ipynb
 │
 ├── configs/
-│   └── default.json
+│   ├── baseline_1.json
+│   ├── baseline_2.json
+│   ├── default.json
+│   ├── final.json
+│   ├── pipeline_a.json
+│   ├── pipeline_b.json
+│   └── pipeline_c.json
+│
+├── docs/
+│   ├── build_pipeline_diagram.py
+│   └── pipeline-block-diagram.svg
 │
 ├── data/
 │   ├── README.md
-│   └── download_dataset.py
+│   ├── download_dataset.py
+│   └── download_generalization_dataset.py
 │
 ├── experiments/
 │   ├── ablation_study_results.csv
+│   ├── benchmark_colab.py
+│   ├── cfd_generalization_summary.json
+│   ├── hand_worked_examples.py
+│   ├── point_line_edge_comparison.csv
+│   ├── run_generalization.py
+│   ├── run_image_analysis_studies.py
+│   ├── run_required_experiments.py
 │   ├── development_method_summary.csv
-│   ├── experiment_log.json
+│   ├── experiment_log.csv
 │   ├── final_test_iou_comparison.png
+│   ├── resolution_graylevel_study.csv
 │   ├── processing_times.csv
 │   ├── smoothing_kernel_sweep.csv
 │   ├── test_failure_analysis_worst20.csv
@@ -157,17 +182,22 @@ Final-Project-Image/
 │   ├── frequency.py
 │   ├── metrics.py
 │   ├── pipeline.py
-│   ├── run_pipeline.py
+│   ├── compression.py
 │   ├── morphology.py
 │   ├── restoration.py
+│   ├── run_pipeline.py
 │   └── segmentation.py
 │
 ├── tests/
 │   ├── test_src_smoke.py
-│   └── test_pipeline.py
+│   ├── test_pipeline.py
+│   ├── test_requirements.py
+│   └── test_web_app.py
 │
 ├── .gitignore
 ├── README.md
+├── requirements-web.txt
+├── render.yaml
 └── requirements.txt
 ```
 
@@ -193,10 +223,10 @@ The following table presents the final test-set results.
 | Method | Mean IoU | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
 | Baseline 1 | 0.1322 | 0.1779 | 0.7803 | 0.2172 |
-| Pipeline B (C=33) | 0.1088 | 0.1717 | 0.4782 | 0.1868 |
-| Baseline 2 | 0.0809 | 0.0827 | 0.8826 | 0.1450 |
-| Pipeline C | 0.0483 | 0.0547 | 0.6847 | 0.0863 |
-| Pipeline A | 0.0480 | 0.0491 | 0.8336 | 0.0906 |
+| Pipeline B (C=33) | 0.1092 | 0.1725 | 0.4768 | 0.1874 |
+| Baseline 2 | 0.0812 | 0.0830 | 0.8822 | 0.1454 |
+| Pipeline A | 0.0563 | 0.0568 | 0.9447 | 0.1044 |
+| Pipeline C | 0.0467 | 0.0538 | 0.8166 | 0.0827 |
 
 ### Main Observations
 
@@ -207,6 +237,15 @@ The following table presents the final test-set results.
 - The results demonstrate that more complex processing does not always produce better segmentation.
 
 The results are reported as measured, including the limitations of the evaluated methods.
+Per-image IoU, standard deviation, best/worst images, and failure examples are saved
+in `experiments/test_summary.csv` and `experiments/test_failure_analysis_worst20.csv`.
+
+## Pipeline Stages and Data Ranges
+
+The block diagram shows every configured stage, its image type and numeric range.
+Regenerate it after changing a pipeline with `python docs/build_pipeline_diagram.py`.
+
+![Block diagram of the five configured pipelines](docs/pipeline-block-diagram.svg)
 
 ## 7. Installation and Setup
 
@@ -215,6 +254,7 @@ The results are reported as measured, including the limitations of the evaluated
 - Python 3
 - NumPy
 - OpenCV
+- scikit-image
 - Matplotlib
 - Pandas
 - SciPy
@@ -264,15 +304,47 @@ Run the notebook cells to explore the image analysis, experiments, and evaluatio
 
 ## 8. Running the Demo App
 
-Launch the desktop interface from the project root:
+The easiest option on Windows is the project launcher from PowerShell:
+
+```powershell
+cd "G:\project\Final Project Image"
+.\run-project.ps1
+```
+
+It creates `.venv` if needed, checks the web dependencies, opens the browser, and
+runs the local app in the same PowerShell window. Keep that window open while using
+the app; press `Ctrl+C` there to stop the server. If script execution is
+restricted for the current shell, launch it with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-project.ps1
+```
+
+Optional work can run before the app starts:
+
+```powershell
+.\run-project.ps1 -RunTests -NoBrowser
+.\run-project.ps1 -RunExperiments
+.\run-project.ps1 -RunGeneralization
+```
+
+Use `-DownloadData` with either experiment switch when its dataset is missing.
+Use `-InstallDependencies` to reinstall the pinned packages. Experiment switches
+run the full study and can take considerably longer than starting the demo.
+
+The equivalent direct Python command is:
 
 ```bash
 python app/app.py
 ```
 
-Choose an image, select one of the five existing segmentation methods, and click
-**Run Crack Detection**. The predicted binary mask and red-highlighted overlay are
-saved in `app/outputs/`. On Windows, the saved images open automatically.
+Open `http://127.0.0.1:8000`, choose one image, several images, or a folder, then
+select a method and click **Process images**. The folder picker includes images in
+subfolders. Results are processed in order and grouped vertically by filename; each
+result includes the prediction mask, overlay, measurements, component boxes, and
+expandable intermediate stages with per-stage timings. Images are processed in
+memory and are not saved by the demo server. The service can be deployed from
+`render.yaml`.
 
 The highlighted pixels are algorithm predictions and are not a professional
 structural safety assessment.
@@ -289,9 +361,70 @@ Optional arguments:
   or `Pipeline C`.
 - `--output`: output directory (default: `app/outputs`).
 
-## 9. Running Tests
+## 9. Reproduce Experiments and Final Evaluation
 
-The project includes basic tests for important source-code functionality.
+Run development tuning, restoration comparisons, noise robustness, and the held-out
+test evaluation from the project root:
+
+```bash
+python -m experiments.run_required_experiments --author "Team member name"
+```
+
+The command tunes only on the fixed Development split, selects the method there,
+then evaluates the held-out Test split. It saves the unified run log, parameter
+sweeps, per-image results, mean and standard deviation, best and worst images,
+failure examples and stage timings under `experiments/`, and writes the selected
+parameters to `configs/final.json`.
+The same run compares point and directional line masks, Canny before and after
+edge linking, and a rasterized Hough-line mask against Development ground truth;
+per-method IoU is saved in `experiments/point_line_edge_comparison.csv`.
+
+Recreate the resolution and gray-level reduction analysis on a representative
+Development image (the script defines task feasibility as retaining at least 90%
+of that image's full-resolution IoU):
+
+```bash
+python -m experiments.run_image_analysis_studies
+```
+
+It writes the IoU table and comparison figures under `experiments/`.
+In the current run, image `image_253.jpg` retained at least 90% of its original
+IoU at the lowest tested settings: 32 × 32 pixels and 2 gray levels. This is a
+single-image diagnostic, not a claim that all dataset images work at those settings.
+
+Run the separate generalization test by downloading CrackForest and evaluating the
+method selected on Concrete400 Development. CrackForest is restricted by its
+authors to non-commercial research use; the download script keeps data out of Git.
+
+```bash
+python data/download_generalization_dataset.py
+python -m experiments.run_generalization --author "Team member name"
+```
+
+The second dataset is used for testing only. No parameters are tuned on it.
+
+### Check the Colab CPU Runtime Requirement
+
+After opening this repository in a free Google Colab CPU runtime and downloading
+Concrete400, run:
+
+```bash
+python -m pip install -r requirements.txt
+python data/download_dataset.py
+python -m experiments.benchmark_colab
+```
+
+The benchmark runs the frozen method in `configs/final.json` over all 114 Test
+images; it does not tune parameters. It saves total wall time and per-image timing
+to `experiments/colab_feasibility_benchmark.json` and
+`experiments/colab_feasibility_per_image.csv`. It marks local runs as non-Colab
+evidence; use `--allow-local` only for a local comparison.
+
+## 10. Running Tests
+
+Tests include worked metric/filter examples, NumPy/OpenCV agreement checks,
+compression round trips, pipeline outputs, and the HTTP demo endpoints. GitHub
+Actions runs the same suite on pushes and pull requests.
 
 Run:
 
@@ -299,16 +432,29 @@ Run:
 python -m unittest discover -s tests -v
 ```
 
-## 10. Reproducibility
+## 11. Bonus Work and Deployment
+
+The repository includes a Render Blueprint for a public demo, unit tests with
+continuous integration, a second-dataset generalization runner, lossless RLE
+encoding and decoding, and a vectorized encoder benchmark. The experiment command
+saves per-mask compression ratios and reference-versus-vectorized encoding times.
+Across the 114 held-out masks, RLE round-trips were lossless; median compression
+was 1.94× and median vectorized-encoder speedup was 255×. The separate CFD check
+measured mean IoU 0.0533 over 118 labelled images. The method was selected on
+Concrete400 Development and was not tuned on CFD. Public hosting requires
+connecting this repository to a Render account and creating the service from the Blueprint.
+
+## 12. Reproducibility
 
 To support reproducibility:
 
 - The custom dataset split uses random seed 42.
 - Package versions are specified in `requirements.txt`.
-- Experiment results are saved in the `experiments/` directory.
+- Experiment runs, test metrics, robustness summaries and compression results are
+  saved in the `experiments/` directory.
 - The dataset download script checks whether the dataset is already available before downloading it again.
 
-## 11. Team and Course Information
+## 13. Team and Course Information
 
 **Course:** CSE281 - Digital Image Processing
 
@@ -316,11 +462,13 @@ To support reproducibility:
 
 **Project:** Concrete Crack Detection and Segmentation
 
-## 12. References
+## 14. References
 
 1. Le, Hoai Nam, et al. "Concrete400: A Multi-Task Pixel-Level Crack Dataset from Urban Infrastructure in Vietnam." Data in Brief (2026). https://doi.org/10.1016/j.dib.2026.113246
 
 2. Concrete400 Dataset. Zenodo. https://zenodo.org/records/21193945
+
+3. CrackForest Dataset. https://github.com/cuilimeng/CrackForest-dataset
 
 ## Project Repository
 

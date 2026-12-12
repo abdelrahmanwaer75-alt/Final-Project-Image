@@ -1,0 +1,3 @@
+error_pattern,count,mean
+false_positives_from_texture_or_shadow,17,0.034578196494032126
+missed_low_contrast_cracks,3,0.010517104097131422

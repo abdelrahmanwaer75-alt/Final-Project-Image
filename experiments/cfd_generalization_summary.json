@@ -1,0 +1,17 @@
+{
+  "dataset": "CrackForest Dataset (CFD)",
+  "test_images": 118,
+  "pipeline_selected_using": "Concrete400 Development only",
+  "selected_method": "Baseline 1",
+  "mean_iou": 0.053287400091166705,
+  "std_iou": 0.05871423565040681,
+  "best_iou": 0.33270562507593243,
+  "best_image": "101.jpg",
+  "worst_iou": 0.00460278624973467,
+  "worst_image": "049.jpg",
+  "mean_processing_time_ms": 0.1716322033613416,
+  "author": "CSE281 team",
+  "date_utc": "2026-12-12T15:21:59+00:00",
+  "python": "3.13.12",
+  "opencv": "5.1.0"
+}

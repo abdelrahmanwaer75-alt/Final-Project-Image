@@ -21,11 +21,13 @@ data/*
 !data/.gitkeep
 !data/README.md
 !data/download_dataset.py
+!data/download_generalization_dataset.py
 
 # Generated outputs
 outputs/
 results/
 *.log
+.presentation-build/
 
 # OS files
 .DS_Store

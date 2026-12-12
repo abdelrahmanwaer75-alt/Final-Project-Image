@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#102923">
+  <meta name="description" content="Classical image-processing demo for concrete crack inspection">
+  <title>Concrete Crack Inspection | CSE281</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Concrete Crack Inspection home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span><strong>Concrete Lens</strong><small>CSE281 · Digital Image Processing</small></span>
+    </a>
+    <span class="header-tag">CLASSICAL VISION</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">SURFACE INSPECTION WORKSPACE</p>
+        <h1 id="page-title">See the crack pattern<br><span>one image at a time.</span></h1>
+        <p class="hero-copy">Choose one photo, several photos, or a complete folder. Each image gets its own mask, measurements, overlay, and processing stages.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="crack crack-one"></span><span class="crack crack-two"></span><span class="crack crack-three"></span><span class="scan-line"></span></div>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="control-panel panel" aria-labelledby="controls-title">
+        <div class="panel-heading">
+          <span class="step-number">01</span>
+          <div><h2 id="controls-title">Choose images</h2><p>Images stay on this device while they are processed.</p></div>
+        </div>
+
+        <div class="pick-options" role="group" aria-label="Choose image source">
+          <button class="pick-option" type="button" data-picker="single">
+            <span class="option-icon" aria-hidden="true">＋</span><span><strong>One image</strong><small>Select a single photo</small></span>
+          </button>
+          <button class="pick-option" type="button" data-picker="multiple">
+            <span class="option-icon" aria-hidden="true">▤</span><span><strong>Several images</strong><small>Pick multiple files</small></span>
+          </button>
+          <button class="pick-option" type="button" data-picker="folder">
+            <span class="option-icon" aria-hidden="true">▰</span><span><strong>Whole folder</strong><small>Include images in subfolders</small></span>
+          </button>
+        </div>
+        <input id="single-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
+        <input id="multiple-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff" multiple>
+        <input id="folder-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff" multiple webkitdirectory directory>
+
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop images here or browse for files">
+          <span class="drop-icon" aria-hidden="true">↑</span>
+          <strong>Or drag image files here</strong>
+          <span>JPG, PNG, BMP or TIFF · up to 12 MB per image</span>
+        </div>
+
+        <section class="selection-summary" aria-live="polite">
+          <div class="summary-heading"><h3>Selected images</h3><span id="selected-count" class="count-badge">0</span></div>
+          <p id="selection-message" class="muted">Choose a source above to get started.</p>
+          <ul id="selected-list" class="selected-list"></ul>
+        </section>
+
+        <label class="field-label" for="method">Segmentation method</label>
+        <select id="method" class="method-select">
+          <option>Baseline 1</option><option>Baseline 2</option><option>Pipeline A</option>
+          <option>Pipeline B (C=33)</option><option>Pipeline C</option>
+        </select>
+        <div class="action-row">
+          <button id="run-button" class="button button-primary" type="button" disabled>Process images <span aria-hidden="true">→</span></button>
+          <button id="clear-button" class="button button-quiet" type="button">Clear</button>
+        </div>
+        <button id="cancel-button" class="button button-cancel" type="button" hidden>Cancel remaining images</button>
+        <p id="status" class="status-message" role="status" aria-live="polite"></p>
+        <div class="privacy-note"><span aria-hidden="true">●</span><span>Uploads are processed in memory. The demo does not save them.</span></div>
+      </aside>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div><p class="eyebrow">ANALYSIS RESULTS</p><h2 id="results-title">Your inspection</h2></div>
+          <span id="results-summary" class="results-summary">Waiting for images</span>
+        </div>
+        <div id="progress-wrap" class="progress-wrap" hidden>
+          <div class="progress-copy"><span id="progress-label">Preparing…</span><span id="progress-count">0 / 0</span></div>
+          <progress id="progress-bar" max="1" value="0">0%</progress>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true"><span></span><i></i></div>
+          <h3>Start with a concrete photo</h3>
+          <p>Results for each image will appear here, grouped by filename.</p>
+        </div>
+        <div id="results" class="results-list" aria-live="polite"></div>
+        <p class="disclaimer"><strong>Course prototype.</strong> These image predictions are not a structural safety assessment.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>Concrete Lens · CSE281</span><span>Classical image processing demonstration</span></footer>
+</body>
+</html>

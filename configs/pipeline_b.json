@@ -1,0 +1,67 @@
+{
+  "method": "Pipeline B (C=33)",
+  "rationale": "Median smoothing suppresses impulse-like texture, while adaptive thresholding responds to local illumination changes.",
+  "parameters": {
+    "median": {
+      "kernel": [
+        5,
+        5
+      ],
+      "border": "OpenCV replicate"
+    },
+    "clahe": {
+      "clip_limit": 3,
+      "tile_grid": [
+        8,
+        8
+      ]
+    },
+    "adaptive_threshold": {
+      "method": "Gaussian",
+      "block_size": 31,
+      "c": 33,
+      "polarity": "dark_foreground"
+    },
+    "closing": {
+      "shape": "rectangle",
+      "size": [
+        3,
+        3
+      ],
+      "iterations": 1,
+      "border": "constant zero"
+    }
+  },
+  "stages": [
+    {
+      "name": "BGR to grayscale",
+      "input": "uint8 RGB 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Median smoothing",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "CLAHE",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Adaptive Gaussian threshold",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 binary {0,1}"
+    },
+    {
+      "name": "Closing",
+      "input": "uint8 binary {0,1}",
+      "output": "uint8 binary {0,1}"
+    }
+  ],
+  "measurement": [
+    "crack pixel area",
+    "connected-component count",
+    "component bounding boxes"
+  ]
+}

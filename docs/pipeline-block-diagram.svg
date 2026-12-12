@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1010" role="img" aria-labelledby="title desc">
+<title id="title">Concrete crack segmentation pipeline block diagrams</title>
+<desc id="desc">Five pipelines from RGB image input through typed processing stages to component measurements.</desc>
+<rect width="1800" height="1010" fill="#f5f8f6"/>
+<style>text{font-family:Arial,Segoe UI,sans-serif;fill:#19352c}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#5b6d64}.rowtitle{font-size:18px;font-weight:700}.rowsub{font-size:12px;fill:#65756d}.stage{font-size:14px;font-weight:700}.type,.range{font-size:12px}.note{font-size:13px;fill:#47584f}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#81948a"/></marker></defs>
+<text x="40" y="52" class="title">Concrete crack segmentation</text>
+<text x="40" y="80" class="subtitle">Stage-by-stage data types and ranges for the configured baselines and pipelines</text>
+<text x="40" y="192" class="rowtitle">Baseline 1</text>
+<text x="40" y="216" class="rowsub">Required raw threshold baseline</text>
+<rect x="320" y="154" width="188" height="100" rx="12" fill="#e7edf1"/>
+<text x="332" y="182" class="stage" fill="#526471">Input image</text>
+<text x="332" y="212" class="type" fill="#526471">RGB uint8</text>
+<text x="332" y="234" class="range" fill="#526471">0–255</text>
+<line x1="511" y1="204.0" x2="523" y2="204.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="154" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="540" y="182" class="stage" fill="#176b4b">Grayscale</text>
+<text x="540" y="212" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="540" y="234" class="range" fill="#176b4b">0–255</text>
+<line x1="719" y1="204.0" x2="731" y2="204.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736" y="154" width="188" height="100" rx="12" fill="#e4edff"/>
+<text x="748" y="182" class="stage" fill="#2b5ea8">Inverse threshold 127</text>
+<text x="748" y="212" class="type" fill="#2b5ea8">Binary uint8</text>
+<text x="748" y="234" class="range" fill="#2b5ea8">{0,1}</text>
+<line x1="927" y1="204.0" x2="939" y2="204.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944" y="154" width="188" height="100" rx="12" fill="#183b32"/>
+<text x="956" y="182" class="stage" fill="#ffffff">Measure components</text>
+<text x="956" y="212" class="type" fill="#ffffff">Area · count</text>
+<text x="956" y="234" class="range" fill="#ffffff">Bounding boxes</text>
+<text x="40" y="356" class="rowtitle">Baseline 2</text>
+<text x="40" y="380" class="rowsub">Otsu plus one 3×3 opening</text>
+<rect x="320" y="318" width="188" height="100" rx="12" fill="#e7edf1"/>
+<text x="332" y="346" class="stage" fill="#526471">Input image</text>
+<text x="332" y="376" class="type" fill="#526471">RGB uint8</text>
+<text x="332" y="398" class="range" fill="#526471">0–255</text>
+<line x1="511" y1="368.0" x2="523" y2="368.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="318" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="540" y="346" class="stage" fill="#176b4b">Grayscale</text>
+<text x="540" y="376" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="540" y="398" class="range" fill="#176b4b">0–255</text>
+<line x1="719" y1="368.0" x2="731" y2="368.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736" y="318" width="188" height="100" rx="12" fill="#e4edff"/>
+<text x="748" y="346" class="stage" fill="#2b5ea8">Inverse Otsu</text>
+<text x="748" y="376" class="type" fill="#2b5ea8">Binary uint8</text>
+<text x="748" y="398" class="range" fill="#2b5ea8">{0,1}</text>
+<line x1="927" y1="368.0" x2="939" y2="368.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944" y="318" width="188" height="100" rx="12" fill="#fff0dc"/>
+<text x="956" y="346" class="stage" fill="#9a5c12">Opening 3×3</text>
+<text x="956" y="376" class="type" fill="#9a5c12">Binary uint8</text>
+<text x="956" y="398" class="range" fill="#9a5c12">{0,1}</text>
+<line x1="1135" y1="368.0" x2="1147" y2="368.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1152" y="318" width="188" height="100" rx="12" fill="#183b32"/>
+<text x="1164" y="346" class="stage" fill="#ffffff">Measure components</text>
+<text x="1164" y="376" class="type" fill="#ffffff">Area · count</text>
+<text x="1164" y="398" class="range" fill="#ffffff">Bounding boxes</text>
+<text x="40" y="520" class="rowtitle">Pipeline A</text>
+<text x="40" y="544" class="rowsub">Local contrast, smoothing, global threshold</text>
+<rect x="320" y="482" width="188" height="100" rx="12" fill="#e7edf1"/>
+<text x="332" y="510" class="stage" fill="#526471">Input image</text>
+<text x="332" y="540" class="type" fill="#526471">RGB uint8</text>
+<text x="332" y="562" class="range" fill="#526471">0–255</text>
+<line x1="511" y1="532.0" x2="523" y2="532.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="482" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="540" y="510" class="stage" fill="#176b4b">Grayscale</text>
+<text x="540" y="540" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="540" y="562" class="range" fill="#176b4b">0–255</text>
+<line x1="719" y1="532.0" x2="731" y2="532.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736" y="482" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="748" y="510" class="stage" fill="#176b4b">CLAHE</text>
+<text x="748" y="540" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="748" y="562" class="range" fill="#176b4b">0–255</text>
+<line x1="927" y1="532.0" x2="939" y2="532.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944" y="482" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="956" y="510" class="stage" fill="#176b4b">Gaussian 5×5</text>
+<text x="956" y="540" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="956" y="562" class="range" fill="#176b4b">0–255</text>
+<line x1="1135" y1="532.0" x2="1147" y2="532.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1152" y="482" width="188" height="100" rx="12" fill="#e4edff"/>
+<text x="1164" y="510" class="stage" fill="#2b5ea8">Inverse Otsu</text>
+<text x="1164" y="540" class="type" fill="#2b5ea8">Binary uint8</text>
+<text x="1164" y="562" class="range" fill="#2b5ea8">{0,1}</text>
+<line x1="1343" y1="532.0" x2="1355" y2="532.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1360" y="482" width="188" height="100" rx="12" fill="#183b32"/>
+<text x="1372" y="510" class="stage" fill="#ffffff">Measure components</text>
+<text x="1372" y="540" class="type" fill="#ffffff">Area · count</text>
+<text x="1372" y="562" class="range" fill="#ffffff">Bounding boxes</text>
+<text x="40" y="684" class="rowtitle">Pipeline B (C=33)</text>
+<text x="40" y="708" class="rowsub">Median, CLAHE, adaptive threshold, closing</text>
+<rect x="320" y="646" width="188" height="100" rx="12" fill="#e7edf1"/>
+<text x="332" y="674" class="stage" fill="#526471">Input image</text>
+<text x="332" y="704" class="type" fill="#526471">RGB uint8</text>
+<text x="332" y="726" class="range" fill="#526471">0–255</text>
+<line x1="511" y1="696.0" x2="523" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="646" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="540" y="674" class="stage" fill="#176b4b">Grayscale</text>
+<text x="540" y="704" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="540" y="726" class="range" fill="#176b4b">0–255</text>
+<line x1="719" y1="696.0" x2="731" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736" y="646" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="748" y="674" class="stage" fill="#176b4b">Median 5×5</text>
+<text x="748" y="704" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="748" y="726" class="range" fill="#176b4b">0–255</text>
+<line x1="927" y1="696.0" x2="939" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944" y="646" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="956" y="674" class="stage" fill="#176b4b">CLAHE</text>
+<text x="956" y="704" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="956" y="726" class="range" fill="#176b4b">0–255</text>
+<line x1="1135" y1="696.0" x2="1147" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1152" y="646" width="188" height="100" rx="12" fill="#e4edff"/>
+<text x="1164" y="674" class="stage" fill="#2b5ea8">Adaptive Gaussian</text>
+<text x="1164" y="704" class="type" fill="#2b5ea8">Binary uint8</text>
+<text x="1164" y="726" class="range" fill="#2b5ea8">{0,1}</text>
+<line x1="1343" y1="696.0" x2="1355" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1360" y="646" width="188" height="100" rx="12" fill="#fff0dc"/>
+<text x="1372" y="674" class="stage" fill="#9a5c12">Closing 3×3</text>
+<text x="1372" y="704" class="type" fill="#9a5c12">Binary uint8</text>
+<text x="1372" y="726" class="range" fill="#9a5c12">{0,1}</text>
+<line x1="1551" y1="696.0" x2="1563" y2="696.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1568" y="646" width="188" height="100" rx="12" fill="#183b32"/>
+<text x="1580" y="674" class="stage" fill="#ffffff">Measure components</text>
+<text x="1580" y="704" class="type" fill="#ffffff">Area · count</text>
+<text x="1580" y="726" class="range" fill="#ffffff">Bounding boxes</text>
+<text x="40" y="848" class="rowtitle">Pipeline C</text>
+<text x="40" y="872" class="rowsub">Black-hat, threshold, morphological refinement</text>
+<rect x="320" y="810" width="188" height="100" rx="12" fill="#e7edf1"/>
+<text x="332" y="838" class="stage" fill="#526471">Input image</text>
+<text x="332" y="868" class="type" fill="#526471">RGB uint8</text>
+<text x="332" y="890" class="range" fill="#526471">0–255</text>
+<line x1="511" y1="860.0" x2="523" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="528" y="810" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="540" y="838" class="stage" fill="#176b4b">Grayscale</text>
+<text x="540" y="868" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="540" y="890" class="range" fill="#176b4b">0–255</text>
+<line x1="719" y1="860.0" x2="731" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="736" y="810" width="188" height="100" rx="12" fill="#dceee5"/>
+<text x="748" y="838" class="stage" fill="#176b4b">Black-hat 9×9</text>
+<text x="748" y="868" class="type" fill="#176b4b">Grayscale uint8</text>
+<text x="748" y="890" class="range" fill="#176b4b">0–255</text>
+<line x1="927" y1="860.0" x2="939" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="944" y="810" width="188" height="100" rx="12" fill="#e4edff"/>
+<text x="956" y="838" class="stage" fill="#2b5ea8">Otsu threshold</text>
+<text x="956" y="868" class="type" fill="#2b5ea8">Binary uint8</text>
+<text x="956" y="890" class="range" fill="#2b5ea8">{0,1}</text>
+<line x1="1135" y1="860.0" x2="1147" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1152" y="810" width="188" height="100" rx="12" fill="#fff0dc"/>
+<text x="1164" y="838" class="stage" fill="#9a5c12">Closing 3×3</text>
+<text x="1164" y="868" class="type" fill="#9a5c12">Binary uint8</text>
+<text x="1164" y="890" class="range" fill="#9a5c12">{0,1}</text>
+<line x1="1343" y1="860.0" x2="1355" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1360" y="810" width="188" height="100" rx="12" fill="#fff0dc"/>
+<text x="1372" y="838" class="stage" fill="#9a5c12">Hole-fill + area filter</text>
+<text x="1372" y="868" class="type" fill="#9a5c12">Remove objects &lt;20 px</text>
+<text x="1372" y="890" class="range" fill="#9a5c12">Binary uint8 {0,1}</text>
+<line x1="1551" y1="860.0" x2="1563" y2="860.0" stroke="#81948a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1568" y="810" width="188" height="100" rx="12" fill="#183b32"/>
+<text x="1580" y="838" class="stage" fill="#ffffff">Measure components</text>
+<text x="1580" y="868" class="type" fill="#ffffff">Area · count</text>
+<text x="1580" y="890" class="range" fill="#ffffff">Bounding boxes</text>
+<line x1="40" y1="963" x2="1760" y2="963" stroke="#d5e0d9"/>
+<text x="40" y="987" class="note">Masks are uint8 {0,1} through segmentation and measurement; the displayed/downloaded mask is uint8 {0,255}. Areas and boxes are measured in pixels.</text>
+</svg>

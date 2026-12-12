@@ -1,0 +1,40 @@
+{
+  "method": "Baseline 2",
+  "description": "Otsu threshold followed by one 3x3 opening.",
+  "rationale": "Otsu adapts one global split to each image histogram; opening removes isolated foreground specks.",
+  "parameters": {
+    "threshold": "Otsu",
+    "polarity": "dark_foreground",
+    "opening": {
+      "shape": "rectangle",
+      "size": [
+        3,
+        3
+      ],
+      "iterations": 1,
+      "border": "constant zero"
+    }
+  },
+  "stages": [
+    {
+      "name": "BGR to grayscale",
+      "input": "uint8 RGB 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Otsu inverse threshold",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 binary {0,1}"
+    },
+    {
+      "name": "Opening",
+      "input": "uint8 binary {0,1}",
+      "output": "uint8 binary {0,1}"
+    }
+  ],
+  "measurement": [
+    "crack pixel area",
+    "connected-component count",
+    "component bounding boxes"
+  ]
+}

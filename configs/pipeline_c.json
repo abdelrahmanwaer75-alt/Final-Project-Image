@@ -1,0 +1,64 @@
+{
+  "method": "Pipeline C",
+  "rationale": "Black-hat emphasizes dark thin structures; elliptical closing links nearby pixels, hole filling and area filtering refine components.",
+  "parameters": {
+    "blackhat": {
+      "shape": "ellipse",
+      "kernel": [
+        9,
+        9
+      ],
+      "border": "constant zero"
+    },
+    "threshold": "Otsu",
+    "polarity": "bright_foreground_after_blackhat",
+    "closing": {
+      "shape": "ellipse",
+      "size": [
+        3,
+        3
+      ],
+      "iterations": 1,
+      "border": "constant zero"
+    },
+    "fill_holes": true,
+    "remove_components_smaller_than_pixels": 20
+  },
+  "stages": [
+    {
+      "name": "BGR to grayscale",
+      "input": "uint8 RGB 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Black-hat enhancement",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Otsu threshold",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 binary {0,1}"
+    },
+    {
+      "name": "Closing",
+      "input": "uint8 binary {0,1}",
+      "output": "uint8 binary {0,1}"
+    },
+    {
+      "name": "Hole filling",
+      "input": "uint8 binary {0,1}",
+      "output": "uint8 binary {0,1}"
+    },
+    {
+      "name": "Remove components smaller than 20 pixels",
+      "input": "uint8 binary {0,1}",
+      "output": "uint8 binary {0,1}"
+    }
+  ],
+  "measurement": [
+    "crack pixel area",
+    "connected-component count",
+    "component bounding boxes"
+  ]
+}

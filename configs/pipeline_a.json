@@ -1,0 +1,50 @@
+{
+  "method": "Pipeline A",
+  "rationale": "CLAHE expands local contrast, Gaussian smoothing reduces fine texture, and Otsu supplies a single-image global threshold.",
+  "parameters": {
+    "clahe": {
+      "clip_limit": 2,
+      "tile_grid": [
+        8,
+        8
+      ]
+    },
+    "gaussian_blur": {
+      "kernel": [
+        5,
+        5
+      ],
+      "sigma": 0,
+      "border": "OpenCV default reflect-101"
+    },
+    "threshold": "Otsu",
+    "polarity": "dark_foreground"
+  },
+  "stages": [
+    {
+      "name": "BGR to grayscale",
+      "input": "uint8 RGB 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "CLAHE",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Gaussian smoothing",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Otsu threshold",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 binary {0,1}"
+    }
+  ],
+  "measurement": [
+    "crack pixel area",
+    "connected-component count",
+    "component bounding boxes"
+  ]
+}

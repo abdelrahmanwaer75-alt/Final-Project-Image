@@ -1,0 +1,27 @@
+{
+  "method": "Baseline 1",
+  "description": "Trivial raw-grayscale fixed global threshold baseline.",
+  "rationale": "Provides the required unenhanced reference so later gains are measurable.",
+  "parameters": {
+    "threshold": 127,
+    "polarity": "dark_foreground",
+    "border": "not applicable"
+  },
+  "stages": [
+    {
+      "name": "BGR to grayscale",
+      "input": "uint8 RGB 0-255",
+      "output": "uint8 grayscale 0-255"
+    },
+    {
+      "name": "Fixed inverse threshold",
+      "input": "uint8 grayscale 0-255",
+      "output": "uint8 binary {0,1}"
+    }
+  ],
+  "measurement": [
+    "crack pixel area",
+    "connected-component count",
+    "component bounding boxes"
+  ]
+}
