@@ -9,5 +9,5 @@
         "Pipeline C"
     ],
     "overlay_alpha": 0.45,
-    "output_directory": "app/outputs"
+    "output_directory": "python/app/outputs"
 }

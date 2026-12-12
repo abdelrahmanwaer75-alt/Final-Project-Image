@@ -14,11 +14,11 @@ from urllib.parse import parse_qs, urlparse
 import cv2
 import numpy as np
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.pipeline import AVAILABLE_METHODS, process_image  # noqa: E402
+from python.src.pipeline import AVAILABLE_METHODS, process_image  # noqa: E402
 
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 FRONTEND_DIR = PROJECT_ROOT / "frontend"

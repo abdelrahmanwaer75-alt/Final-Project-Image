@@ -10,14 +10,14 @@ service.
 |---|---|
 | Problem, paired data and fixed split | Concrete400 has 379 image/mask pairs; seed 42 gives 265 Development and 114 Test images. The dataset source and CC BY 4.0 license are cited. |
 | Baselines and pipelines | Two required baselines and three configured pipelines are in `configs/`; stage types and value ranges are recorded. |
-| Processing and comparisons | Enhancement, restoration under four noise families, DFT filters, edge/threshold methods and morphology studies are present in `src/` and `experiments/`. OpenCV is used for library comparisons. |
-| Reproducible studies | Experiment CSV, 132 tuning rows, seven ablations, and 720 noise/seed records are saved under `experiments/`. |
+| Processing and comparisons | Enhancement, restoration under four noise families, DFT filters, edge/threshold methods and morphology studies are present in `python/src/` and `experiments/`. OpenCV is used for library comparisons. |
+| Reproducible studies | Experiment CSV, 132 tuning rows, seven ablations, and 720 noise/seed records are saved under `experiments/results/`. |
 | Test evaluation and failures | Per-image metrics cover five methods and 114 Test images; worst-case/category files and failure examples are present. |
 | Runnable code and demo | CLI, Windows launcher and local HTML/CSS/JS interface are present. The interface supports one, multiple, or folder-selected images. |
 | Bonus evidence | CI workflow and tests, separate CFD generalization results, and measured lossless RLE results are present. |
 | Report and presentation | PDF is 13 pages total, with 10 body pages plus references and appendix; presentation is 10 slides with a suggested turn for each of five members. |
 
-The HTTP tests pass **17/17**. They verify the page, static frontend assets, processing
+The HTTP and processing tests pass **18/18**. They verify the page, static frontend assets, processing
 endpoint and lazy-loaded stage previews. The launcher starts the server in its
 PowerShell window and now opens the browser after the server binds its address.
 

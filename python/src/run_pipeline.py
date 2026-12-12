@@ -21,7 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--output",
-        default="app/outputs",
+        default="python/app/outputs",
         help="Directory for generated mask and overlay",
     )
     return parser

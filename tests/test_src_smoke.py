@@ -1,10 +1,14 @@
 import unittest
+import tempfile
+from pathlib import Path
 
+import cv2
 import numpy as np
 
-from src.metrics import calculate_iou, calculate_metrics
-from src.morphology import to_binary_u8, fill_binary_holes, remove_small_components
-from src.segmentation import (
+from python.src.data import load_image_and_mask
+from python.src.metrics import calculate_iou, calculate_metrics
+from python.src.morphology import to_binary_u8, fill_binary_holes, remove_small_components
+from python.src.segmentation import (
     baseline_1,
     baseline_2,
     pipeline_a,
@@ -53,6 +57,31 @@ class ProjectSmokeTests(unittest.TestCase):
         self.assertAlmostEqual(precision, 0.5)
         self.assertAlmostEqual(recall, 0.5)
         self.assertAlmostEqual(f1, 0.5)
+
+    def test_shared_loader_supports_separate_mask_filename(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            image_dir = root / "images"
+            mask_dir = root / "masks"
+            image_dir.mkdir()
+            mask_dir.mkdir()
+            image = np.full((4, 5, 3), 100, dtype=np.uint8)
+            mask = np.zeros((4, 5), dtype=np.uint8)
+            mask[1:3, 2:4] = 255
+            self.assertTrue(cv2.imwrite(str(image_dir / "sample.jpg"), image))
+            self.assertTrue(cv2.imwrite(str(mask_dir / "sample_mask.png"), mask))
+
+            rgb, gray, binary_mask = load_image_and_mask(
+                "sample.jpg",
+                image_dir,
+                mask_dir,
+                mask_filename="sample_mask.png",
+            )
+
+            self.assertEqual(rgb.shape, (4, 5, 3))
+            self.assertEqual(gray.shape, (4, 5))
+            self.assertEqual(set(np.unique(binary_mask)), {0, 1})
+            self.assertEqual(int(binary_mask.sum()), 4)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@
   },
   "stages": [
     {
-      "name": "BGR to grayscale",
+      "name": "RGB to grayscale",
       "input": "uint8 RGB 0-255",
       "output": "uint8 grayscale 0-255"
     },

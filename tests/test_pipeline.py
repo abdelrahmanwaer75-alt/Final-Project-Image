@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from src.pipeline import (
+from python.src.pipeline import (
     AVAILABLE_METHODS,
     create_overlay,
     process_image,

@@ -67,6 +67,7 @@ def load_image_and_mask(
     images_dir: str | Path,
     masks_dir: str | Path,
     mask_threshold: int = DEFAULT_MASK_THRESHOLD,
+    mask_filename: str | None = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Load one image-mask pair.
@@ -77,7 +78,7 @@ def load_image_and_mask(
         binary_mask: uint8 mask containing only 0 and 1
     """
     image_path = Path(images_dir) / filename
-    mask_path = Path(masks_dir) / filename
+    mask_path = Path(masks_dir) / (mask_filename or filename)
 
     bgr = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
     mask_gray = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)

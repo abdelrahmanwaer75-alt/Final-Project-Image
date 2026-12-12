@@ -3,7 +3,7 @@ services:
     name: cse281-concrete-crack-demo
     runtime: python
     buildCommand: python -m pip install -r requirements-web.txt
-    startCommand: python app/server.py
+    startCommand: python -m python.app.server
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION

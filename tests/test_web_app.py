@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 import cv2
 import numpy as np
 
-from app.server import InspectionHandler
+from python.app.server import InspectionHandler
 
 
 class WebDemoTests(unittest.TestCase):

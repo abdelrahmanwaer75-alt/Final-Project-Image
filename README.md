@@ -117,9 +117,22 @@ The segmentation methods are evaluated using:
 ```text
 Final-Project-Image/
 │
-├── app/
-│   ├── app.py
-│   └── server.py
+├── python/
+│   ├── app/
+│   │   ├── app.py
+│   │   └── server.py
+│   └── src/
+│       ├── data.py
+│       ├── enhancement.py
+│       ├── evaluate.py
+│       ├── frequency.py
+│       ├── metrics.py
+│       ├── pipeline.py
+│       ├── compression.py
+│       ├── morphology.py
+│       ├── restoration.py
+│       ├── run_pipeline.py
+│       └── segmentation.py
 │
 ├── frontend/
 │   ├── app.js
@@ -148,22 +161,21 @@ Final-Project-Image/
 │   └── download_generalization_dataset.py
 │
 ├── experiments/
-│   ├── ablation_study_results.csv
-│   ├── benchmark_colab.py
-│   ├── cfd_generalization_summary.json
-│   ├── hand_worked_examples.py
-│   ├── point_line_edge_comparison.csv
-│   ├── run_generalization.py
-│   ├── run_image_analysis_studies.py
-│   ├── run_required_experiments.py
-│   ├── development_method_summary.csv
-│   ├── experiment_log.csv
-│   ├── final_test_iou_comparison.png
-│   ├── resolution_graylevel_study.csv
-│   ├── processing_times.csv
-│   ├── smoothing_kernel_sweep.csv
-│   ├── test_failure_analysis_worst20.csv
-│   └── test_method_summary.csv
+│   ├── scripts/
+│   │   ├── benchmark_colab.py
+│   │   ├── hand_worked_examples.py
+│   │   ├── run_generalization.py
+│   │   ├── run_image_analysis_studies.py
+│   │   └── run_required_experiments.py
+│   └── results/
+│       ├── analysis/
+│       ├── colab/
+│       ├── compression/
+│       ├── evaluation/
+│       │   └── failures/
+│       ├── generalization/
+│       ├── metadata/
+│       └── robustness/
 │
 ├── Milestone 1 _Image.pdf
 ├── Milestone 2 _Image.pdf
@@ -174,19 +186,6 @@ Final-Project-Image/
 │   └── 02_results.ipynb
 │
 ├── report/
-│
-├── src/
-│   ├── data.py
-│   ├── enhancement.py
-│   ├── evaluate.py
-│   ├── frequency.py
-│   ├── metrics.py
-│   ├── pipeline.py
-│   ├── compression.py
-│   ├── morphology.py
-│   ├── restoration.py
-│   ├── run_pipeline.py
-│   └── segmentation.py
 │
 ├── tests/
 │   ├── test_src_smoke.py
@@ -238,7 +237,7 @@ The following table presents the final test-set results.
 
 The results are reported as measured, including the limitations of the evaluated methods.
 Per-image IoU, standard deviation, best/worst images, and failure examples are saved
-in `experiments/test_summary.csv` and `experiments/test_failure_analysis_worst20.csv`.
+in `experiments/results/evaluation/test_summary.csv` and `experiments/results/evaluation/test_failure_analysis_worst20.csv`.
 
 ## Pipeline Stages and Data Ranges
 
@@ -335,7 +334,7 @@ run the full study and can take considerably longer than starting the demo.
 The equivalent direct Python command is:
 
 ```bash
-python app/app.py
+python -m python.app.app
 ```
 
 Open `http://127.0.0.1:8000`, choose one image, several images, or a folder, then
@@ -352,14 +351,14 @@ structural safety assessment.
 ### Run from the Command Line
 
 ```bash
-python -m src.run_pipeline path/to/concrete_image.jpg --method "Baseline 1"
+python -m python.src.run_pipeline path/to/concrete_image.jpg --method "Baseline 1"
 ```
 
 Optional arguments:
 
 - `--method`: `Baseline 1`, `Baseline 2`, `Pipeline A`, `Pipeline B (C=33)`,
   or `Pipeline C`.
-- `--output`: output directory (default: `app/outputs`).
+- `--output`: output directory (default: `python/app/outputs`).
 
 ## 9. Reproduce Experiments and Final Evaluation
 
@@ -367,27 +366,27 @@ Run development tuning, restoration comparisons, noise robustness, and the held-
 test evaluation from the project root:
 
 ```bash
-python -m experiments.run_required_experiments --author "Team member name"
+python -m experiments.scripts.run_required_experiments --author "Team member name"
 ```
 
 The command tunes only on the fixed Development split, selects the method there,
 then evaluates the held-out Test split. It saves the unified run log, parameter
 sweeps, per-image results, mean and standard deviation, best and worst images,
-failure examples and stage timings under `experiments/`, and writes the selected
+failure examples and stage timings under the matching subfolders in `experiments/results/`, and writes the selected
 parameters to `configs/final.json`.
 The same run compares point and directional line masks, Canny before and after
 edge linking, and a rasterized Hough-line mask against Development ground truth;
-per-method IoU is saved in `experiments/point_line_edge_comparison.csv`.
+per-method IoU is saved in `experiments/results/analysis/edge_methods/point_line_edge_comparison.csv`.
 
 Recreate the resolution and gray-level reduction analysis on a representative
 Development image (the script defines task feasibility as retaining at least 90%
 of that image's full-resolution IoU):
 
 ```bash
-python -m experiments.run_image_analysis_studies
+python -m experiments.scripts.run_image_analysis_studies
 ```
 
-It writes the IoU table and comparison figures under `experiments/`.
+It writes the IoU table and comparison figures under the matching subfolders in `experiments/results/`.
 In the current run, image `image_253.jpg` retained at least 90% of its original
 IoU at the lowest tested settings: 32 × 32 pixels and 2 gray levels. This is a
 single-image diagnostic, not a claim that all dataset images work at those settings.
@@ -398,7 +397,7 @@ authors to non-commercial research use; the download script keeps data out of Gi
 
 ```bash
 python data/download_generalization_dataset.py
-python -m experiments.run_generalization --author "Team member name"
+python -m experiments.scripts.run_generalization --author "Team member name"
 ```
 
 The second dataset is used for testing only. No parameters are tuned on it.
@@ -411,13 +410,13 @@ Concrete400, run:
 ```bash
 python -m pip install -r requirements.txt
 python data/download_dataset.py
-python -m experiments.benchmark_colab
+python -m experiments.scripts.benchmark_colab
 ```
 
 The benchmark runs the frozen method in `configs/final.json` over all 114 Test
 images; it does not tune parameters. It saves total wall time and per-image timing
-to `experiments/colab_feasibility_benchmark.json` and
-`experiments/colab_feasibility_per_image.csv`. It marks local runs as non-Colab
+to `experiments/results/colab/colab_feasibility_benchmark.json` and
+`experiments/results/colab/colab_feasibility_per_image.csv`. It marks local runs as non-Colab
 evidence; use `--allow-local` only for a local comparison.
 
 ## 10. Running Tests
@@ -451,7 +450,7 @@ To support reproducibility:
 - The custom dataset split uses random seed 42.
 - Package versions are specified in `requirements.txt`.
 - Experiment runs, test metrics, robustness summaries and compression results are
-  saved in the `experiments/` directory.
+  saved in the matching `experiments/results/` subfolders.
 - The dataset download script checks whether the dataset is already available before downloading it again.
 
 ## 13. Team and Course Information

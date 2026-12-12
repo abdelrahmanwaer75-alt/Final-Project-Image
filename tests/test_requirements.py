@@ -4,22 +4,22 @@ import unittest
 
 import numpy as np
 
-from src.compression import rle_decode, rle_encode
-from src.enhancement import (
+from python.src.compression import rle_decode, rle_encode
+from python.src.enhancement import (
     laplacian_sharpening,
     mean_smoothing,
     numpy_laplacian_sharpen,
     numpy_mean_filter,
 )
-from src.metrics import calculate_iou, calculate_mse, calculate_psnr
-from src.morphology import (
+from python.src.metrics import calculate_iou, calculate_mse, calculate_psnr
+from python.src.morphology import (
     compare_numpy_morphology,
     fill_binary_holes,
     remove_small_components,
 )
-from src.restoration import compare_numpy_order_filters, numpy_order_filter
-from src.frequency import compare_numpy_fft_with_opencv
-from src.segmentation import (
+from python.src.restoration import compare_numpy_order_filters, numpy_order_filter
+from python.src.frequency import compare_numpy_fft_with_opencv
+from python.src.segmentation import (
     compare_numpy_segmentation,
     numpy_otsu_threshold,
     numpy_sobel_magnitude,

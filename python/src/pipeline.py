@@ -2,7 +2,7 @@
 Unified entry point for concrete-crack segmentation.
 
 This module reuses the segmentation methods already implemented in
-src.segmentation and provides a consistent result format for the GUI and CLI.
+python.src.segmentation and provides a consistent result format for the web app and CLI.
 """
 
 from __future__ import annotations

@@ -89,13 +89,13 @@ if ($RunTests) {
 
 if ($RunExperiments) {
     Write-Host "`nRunning Concrete400 experiments…" -ForegroundColor Cyan
-    & $venvPython (Join-Path $projectRoot 'experiments\run_required_experiments.py')
+    & $venvPython -m experiments.scripts.run_required_experiments
     if ($LASTEXITCODE -ne 0) { throw 'The required experiment run failed; the web app was not started.' }
 }
 
 if ($RunGeneralization) {
     Write-Host "`nRunning the CrackForest generalization study…" -ForegroundColor Cyan
-    & $venvPython -m experiments.run_generalization
+    & $venvPython -m experiments.scripts.run_generalization
     if ($LASTEXITCODE -ne 0) { throw 'The generalization experiment failed; the web app was not started.' }
 }
 
@@ -112,7 +112,7 @@ if ($NoBrowser) {
     $env:OPEN_BROWSER = '1'
 }
 try {
-    & $venvPython -u (Join-Path $projectRoot 'app\app.py')
+    & $venvPython -u -m python.app.app
     if ($LASTEXITCODE -ne 0) { throw 'The web server stopped with an error.' }
 } finally {
     if ($null -eq $previousOpenBrowser) {
