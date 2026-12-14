@@ -21,6 +21,7 @@ body {
   font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 button, select { font: inherit; }
+[hidden] { display: none !important; }
 button:focus-visible, select:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible {
   outline: 3px solid #e2a77d;
   outline-offset: 3px;
@@ -69,6 +70,21 @@ h1 span { color: #a8d9bb; }
 h2, h3, p { overflow-wrap: anywhere; }
 .panel-heading h2, .results-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
 .panel-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 17px; padding: 4px; border-radius: 11px; background: #edf2ee; }
+.mode-button { min-height: 36px; border: 0; border-radius: 8px; color: var(--muted); background: transparent; font-size: 10px; font-weight: 750; cursor: pointer; }
+.mode-button.active { color: var(--green); background: #fff; box-shadow: 0 1px 5px rgb(21 49 38 / 10%); }
+.dataset-heading { margin: 0 0 5px; font-size: 14px; }
+.dataset-help { margin: 0 0 13px; color: var(--muted); font-size: 11px; }
+.dataset-help code { color: var(--green); font-size: 10px; }
+.folder-button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fbfdfb; font-size: 11px; font-weight: 700; text-align: left; cursor: pointer; }
+.folder-button:hover { border-color: #9cc7ab; background: #f3f8f4; }
+.folder-button span { color: var(--muted); font-size: 9px; font-weight: 500; }
+.dataset-picker-section { margin: 12px 0; }
+.dataset-picker-section h4 { margin: 0; font-size: 11px; }
+.dataset-pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+.dataset-pick-button { min-height: 36px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fbfdfb; font-size: 9px; font-weight: 700; cursor: pointer; }
+.dataset-pick-button:hover { border-color: #9cc7ab; background: #f3f8f4; }
+#dataset-selection-message { margin: 8px 0; }
 .pick-options { display: grid; gap: 8px; }
 .pick-option {
   display: flex; width: 100%; min-height: 58px; gap: 11px; align-items: center; text-align: left;
@@ -136,6 +152,17 @@ progress::-webkit-progress-value { border-radius: 8px; background: var(--green);
 .result-method { color: var(--muted); font-size: 10px; }
 .result-body { padding: 15px; }
 .result-error { padding: 14px 16px; color: #9d3b20; background: #fff7f3; font-size: 12px; }
+.dataset-report { padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.dataset-report h3 { margin: 0 0 10px; font-size: 14px; }
+.dataset-report .metrics { margin-bottom: 14px; }
+.dataset-preview { margin: 12px 0 18px; }
+.dataset-preview .image-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dataset-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.dataset-table th, .dataset-table td { padding: 7px 8px; border-bottom: 1px solid #e8eee9; text-align: right; white-space: nowrap; }
+.dataset-table th:first-child, .dataset-table td:first-child { max-width: 200px; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+.dataset-table th { position: sticky; top: 0; color: var(--muted); background: #f7faf7; }
+.dataset-download { margin-bottom: 12px; }
+.dataset-table-wrap { max-height: 480px; overflow: auto; border: 1px solid var(--line); border-radius: 9px; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-bottom: 15px; }
 .metric { min-width: 0; padding: 10px; border-radius: 10px; background: #f2f6f2; }
 .metric span, .metric strong { display: block; }
@@ -192,5 +219,8 @@ figcaption { margin-top: 5px; color: #47584f; font-size: 10px; font-weight: 700;
   .results-panel { padding: 14px; }
   .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .image-grid { grid-template-columns: 1fr; }
+  .dataset-preview .image-grid { grid-template-columns: 1fr; }
+  .dataset-table { font-size: 9px; }
+  .dataset-pick-grid { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; gap: 3px; }
 }

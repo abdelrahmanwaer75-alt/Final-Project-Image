@@ -11,7 +11,6 @@ from __future__ import annotations
 from typing import Callable, Dict, Iterable, Tuple
 
 import numpy as np
-import pandas as pd
 
 
 def calculate_mse(original: np.ndarray, processed: np.ndarray) -> float:
@@ -83,6 +82,8 @@ def evaluate_methods(
     load_pair(filename) must return (RGB image, grayscale image, binary GT mask).
     Returns a summary DataFrame and per-image metric records, matching the notebook.
     """
+    import pandas as pd
+
     per_image = {name: [] for name in methods}
 
     for filename in file_list:

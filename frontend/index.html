@@ -36,6 +36,12 @@
           <div><h2 id="controls-title">Choose images</h2><p>Images stay on this device while they are processed.</p></div>
         </div>
 
+        <div class="mode-switch" role="group" aria-label="Choose evaluation mode">
+          <button id="inspect-mode" class="mode-button active" type="button" aria-pressed="true">Inspect photos</button>
+          <button id="dataset-mode" class="mode-button" type="button" aria-pressed="false">Evaluate a dataset</button>
+        </div>
+
+        <div id="inspection-controls">
         <div class="pick-options" role="group" aria-label="Choose image source">
           <button class="pick-option" type="button" data-picker="single">
             <span class="option-icon" aria-hidden="true">＋</span><span><strong>One image</strong><small>Select a single photo</small></span>
@@ -47,14 +53,12 @@
             <span class="option-icon" aria-hidden="true">▰</span><span><strong>Whole folder</strong><small>Include images in subfolders</small></span>
           </button>
         </div>
-        <input id="single-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
-        <input id="multiple-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff" multiple>
-        <input id="folder-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff" multiple webkitdirectory directory>
+        <input id="image-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
 
         <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop images here or browse for files">
           <span class="drop-icon" aria-hidden="true">↑</span>
           <strong>Or drag image files here</strong>
-          <span>JPG, PNG, BMP or TIFF · up to 12 MB per image</span>
+          <span>Choose one image, several images, or a folder. New selections join the same list.</span>
         </div>
 
         <section class="selection-summary" aria-live="polite">
@@ -75,6 +79,38 @@
         <button id="cancel-button" class="button button-cancel" type="button" hidden>Cancel remaining images</button>
         <p id="status" class="status-message" role="status" aria-live="polite"></p>
         <div class="privacy-note"><span aria-hidden="true">●</span><span>Uploads are processed in memory. The demo does not save them.</span></div>
+        </div>
+
+        <section id="dataset-controls" hidden aria-labelledby="dataset-heading">
+          <h3 id="dataset-heading" class="dataset-heading">Evaluate labeled images</h3>
+          <p class="dataset-help">Select images and their ground-truth masks. You can add individual files, multiple files, or a whole folder; matching filenames are paired automatically. Frozen method: <strong id="frozen-method">loading…</strong>. This mode does not tune on the uploaded dataset.</p>
+          <input id="dataset-images-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
+          <input id="dataset-masks-input" class="visually-hidden" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
+          <section class="dataset-picker-section" aria-labelledby="dataset-images-label">
+            <div class="summary-heading"><h4 id="dataset-images-label">Dataset images</h4><span id="dataset-image-count" class="count-badge">0</span></div>
+            <div class="dataset-pick-grid" role="group" aria-label="Choose dataset images">
+              <button class="dataset-pick-button" type="button" data-dataset-picker="images:single">One image</button>
+              <button class="dataset-pick-button" type="button" data-dataset-picker="images:multiple">Several images</button>
+              <button class="dataset-pick-button" type="button" data-dataset-picker="images:folder">Whole folder</button>
+            </div>
+          </section>
+          <section class="dataset-picker-section" aria-labelledby="dataset-masks-label">
+            <div class="summary-heading"><h4 id="dataset-masks-label">Matching masks</h4><span id="dataset-mask-count" class="count-badge">0</span></div>
+            <div class="dataset-pick-grid" role="group" aria-label="Choose matching masks">
+              <button class="dataset-pick-button" type="button" data-dataset-picker="masks:single">One mask</button>
+              <button class="dataset-pick-button" type="button" data-dataset-picker="masks:multiple">Several masks</button>
+              <button class="dataset-pick-button" type="button" data-dataset-picker="masks:folder">Whole folder</button>
+            </div>
+          </section>
+          <p id="dataset-selection-message" class="muted" aria-live="polite">Select both folders to pair images with their reference masks.</p>
+          <div class="action-row">
+            <button id="dataset-run-button" class="button button-primary" type="button" disabled>Evaluate dataset <span aria-hidden="true">→</span></button>
+            <button id="dataset-clear-button" class="button button-quiet" type="button">Clear</button>
+          </div>
+          <button id="dataset-cancel-button" class="button button-cancel" type="button" hidden>Cancel remaining pairs</button>
+          <p id="dataset-status" class="status-message" role="status" aria-live="polite"></p>
+          <div class="privacy-note"><span aria-hidden="true">●</span><span>Images and masks are evaluated in memory and are not saved by the server.</span></div>
+        </section>
       </aside>
 
       <section class="results-panel" aria-labelledby="results-title">
@@ -92,6 +128,7 @@
           <p>Results for each image will appear here, grouped by filename.</p>
         </div>
         <div id="results" class="results-list" aria-live="polite"></div>
+        <div id="dataset-results" class="results-list" aria-live="polite" hidden></div>
         <p class="disclaimer"><strong>Course prototype.</strong> These image predictions are not a structural safety assessment.</p>
       </section>
     </div>

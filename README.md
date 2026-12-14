@@ -306,7 +306,7 @@ Run the notebook cells to explore the image analysis, experiments, and evaluatio
 The easiest option on Windows is the project launcher from PowerShell:
 
 ```powershell
-cd "G:\project\Final Project Image"
+cd "Final-Project-Image"
 .\run-project.ps1
 ```
 
@@ -344,6 +344,17 @@ result includes the prediction mask, overlay, measurements, component boxes, and
 expandable intermediate stages with per-stage timings. Images are processed in
 memory and are not saved by the demo server. The service can be deployed from
 `render.yaml`.
+
+To evaluate a labeled dataset from the same page, switch to **Evaluate a dataset**
+and add one image, several images, or a whole image folder. Add the matching masks
+using the same choices. Files are paired by relative path (with a unique-filename fallback). The app runs the frozen
+method from `configs/final.json` on every pair and reports per-image and aggregate
+IoU, precision, recall, F1, processing time, and lossless RLE compression results.
+Use **Download per-image CSV** to save the detailed results. This evaluation does
+not tune parameters on the uploaded dataset.
+
+The results for **Inspect photos** and **Evaluate a dataset** are kept separately;
+switching between the two views does not clear either result set.
 
 The highlighted pixels are algorithm predictions and are not a professional
 structural safety assessment.
