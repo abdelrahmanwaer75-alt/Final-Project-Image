@@ -449,7 +449,7 @@ continuous integration, a second-dataset generalization runner, lossless RLE
 encoding and decoding, and a vectorized encoder benchmark. The experiment command
 saves per-mask compression ratios and reference-versus-vectorized encoding times.
 Across the 114 held-out masks, RLE round-trips were lossless; median compression
-was 1.94× and median vectorized-encoder speedup was 255×. The separate CFD check
+was 1.94× and median vectorized-encoder speedup was 292×. The separate CFD check
 measured mean IoU 0.0533 over 118 labelled images. The method was selected on
 Concrete400 Development and was not tuned on CFD. Public hosting requires
 connecting this repository to a Render account and creating the service from the Blueprint.
@@ -461,7 +461,10 @@ To support reproducibility:
 - The custom dataset split uses random seed 42.
 - Package versions are specified in `requirements.txt`.
 - Experiment runs, test metrics, robustness summaries and compression results are
-  saved in the matching `experiments/results/` subfolders.
+  saved in the matching `experiments/results/` subfolders. The committed copies under `experiments/results/` are
+the ones produced by `python -m experiments.scripts.run_required_experiments`, and
+that command is the source of record: the notebook writes its own copies under
+`experiments/results/notebook/` so it never overwrites them.
 - The dataset download script checks whether the dataset is already available before downloading it again.
 
 ## 13. Team and Course Information

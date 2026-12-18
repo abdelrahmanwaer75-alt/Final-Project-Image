@@ -1,0 +1,15 @@
+{
+  "dataset": "Concrete400",
+  "total_images": 379,
+  "development_images": 265,
+  "test_images": 114,
+  "split_seed": 42,
+  "selected_by_development": "Baseline 1",
+  "numpy": "2.2.6",
+  "opencv": "5.1.0",
+  "python": "3.10.12",
+  "author": "audit",
+  "restoration_sample_images": 10,
+  "robustness_sample_images": 20,
+  "experiment_log": "experiments/results/metadata/experiment_log.csv"
+}

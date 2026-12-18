@@ -26,6 +26,8 @@ data/*
 # Generated outputs
 outputs/
 results/
+!experiments/results/
+!experiments/results/**
 *.log
 .presentation-build/
 

@@ -1,0 +1,4 @@
+method,stage,mean,std,count
+Baseline 1,Connected-component measurement,5.059820710524888,1.7908892722064653,114
+Baseline 1,Fixed threshold 127,0.021772842106215967,0.004373373602346614,114
+Baseline 1,Grayscale input,0.0,0.0,114
