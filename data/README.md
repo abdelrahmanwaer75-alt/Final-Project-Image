@@ -13,10 +13,15 @@ Download and prepare the dataset with:
 python data/download_dataset.py
 ```
 
-The downloader supports both the published archive's
-`Concrete400/Segmentation/...` layout and a direct `Segmentation/...` layout.
-It reuses an existing local archive and stores prepared files under
-`data/dataset/images/` and `data/dataset/masks/`. Raw data stays out of Git.
+The downloader looks for the `Segmentation/Image` and `Segmentation/Masks`
+folders inside the archive wherever they sit, so it accepts both the published
+`Concrete400/Segmentation/...` nesting and a direct `Segmentation/...` layout,
+and it matches the folder names case-insensitively. It requires 379 images and
+379 masks with matching filenames, extracts them to `data/dataset/images/` and
+`data/dataset/masks/`, reuses `data/Concrete400.zip` when that archive is
+already present, and deletes the archive after a successful extraction. Running
+it again on a complete dataset reports that the dataset is already there. Raw
+data stays out of Git.
 
 ## CrackForest (generalization bonus)
 
@@ -27,7 +32,7 @@ result under `data/generalization/cfd/`, which is ignored by Git.
 
 ```bash
 python data/download_generalization_dataset.py
-python -m experiments.run_generalization
+python -m experiments.scripts.run_generalization
 ```
 
 Source: <https://github.com/cuilimeng/CrackForest-dataset>. Cite Shi et al.,
