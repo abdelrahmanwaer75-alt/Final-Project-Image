@@ -36,7 +36,6 @@ def load_rgb_image(image_path: str | Path) -> np.ndarray:
 
     return cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB)
 
-
 def create_overlay(
     image_rgb: np.ndarray,
     mask: np.ndarray,
