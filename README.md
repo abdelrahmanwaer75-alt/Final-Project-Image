@@ -180,7 +180,8 @@ Final-Project-Image/
 ├── Milestone 1 _Image.pdf
 ├── Milestone 2 _Image.pdf
 ├── Milestone 3 _Image.pdf
-│
+├── Milestone 4 _Image.pdf
+|
 ├── notebooks/
 │   ├── 01_image_analysis.ipynb
 │   └── 02_results.ipynb
