@@ -5,11 +5,11 @@
   "test_images": 114,
   "split_seed": 42,
   "selected_by_development": "Baseline 1",
-  "numpy": "2.2.6",
+  "numpy": "2.5.5",
   "opencv": "5.1.0",
-  "python": "3.10.12",
-  "author": "audit",
+  "python": "3.14.7",
+  "author": "Ahmed kamal",
   "restoration_sample_images": 10,
   "robustness_sample_images": 20,
-  "experiment_log": "experiments/results/metadata/experiment_log.csv"
+  "experiment_log": "experiments\\results\\metadata\\experiment_log.csv"
 }

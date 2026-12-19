@@ -1,343 +1,343 @@
 image,method,stage,processing_time_ms
 image_331.jpg,Baseline 1,Grayscale input,0.0
-image_331.jpg,Baseline 1,Fixed threshold 127,0.02281999999809159
-image_331.jpg,Baseline 1,Connected-component measurement,4.71835100000817
+image_331.jpg,Baseline 1,Fixed threshold 127,0.11299998732283711
+image_331.jpg,Baseline 1,Connected-component measurement,13.270499999634922
 image_267.jpg,Baseline 1,Grayscale input,0.0
-image_267.jpg,Baseline 1,Fixed threshold 127,0.022770000015270853
-image_267.jpg,Baseline 1,Connected-component measurement,2.121324999990293
+image_267.jpg,Baseline 1,Fixed threshold 127,0.040899962186813354
+image_267.jpg,Baseline 1,Connected-component measurement,2.125800005160272
 image_347.jpg,Baseline 1,Grayscale input,0.0
-image_347.jpg,Baseline 1,Fixed threshold 127,0.01761000001465618
-image_347.jpg,Baseline 1,Connected-component measurement,4.752110999987735
+image_347.jpg,Baseline 1,Fixed threshold 127,0.03860000288113952
+image_347.jpg,Baseline 1,Connected-component measurement,10.003600036725402
 image_270.jpg,Baseline 1,Grayscale input,0.0
-image_270.jpg,Baseline 1,Fixed threshold 127,0.019039999983760936
-image_270.jpg,Baseline 1,Connected-component measurement,6.072084000010136
+image_270.jpg,Baseline 1,Fixed threshold 127,0.1010000123642385
+image_270.jpg,Baseline 1,Connected-component measurement,12.572500039823353
 image_040.jpg,Baseline 1,Grayscale input,0.0
-image_040.jpg,Baseline 1,Fixed threshold 127,0.017889999980980065
-image_040.jpg,Baseline 1,Connected-component measurement,6.22023400001126
+image_040.jpg,Baseline 1,Fixed threshold 127,0.035400036722421646
+image_040.jpg,Baseline 1,Connected-component measurement,11.947899998631328
 image_189.jpg,Baseline 1,Grayscale input,0.0
-image_189.jpg,Baseline 1,Fixed threshold 127,0.01868000001081782
-image_189.jpg,Baseline 1,Connected-component measurement,8.400230000006559
+image_189.jpg,Baseline 1,Fixed threshold 127,0.03619998460635543
+image_189.jpg,Baseline 1,Connected-component measurement,18.93489999929443
 image_014.jpg,Baseline 1,Grayscale input,0.0
-image_014.jpg,Baseline 1,Fixed threshold 127,0.022049999984119495
-image_014.jpg,Baseline 1,Connected-component measurement,6.295534000003045
+image_014.jpg,Baseline 1,Fixed threshold 127,0.035299977753311396
+image_014.jpg,Baseline 1,Connected-component measurement,10.151199996471405
 image_190.jpg,Baseline 1,Grayscale input,0.0
-image_190.jpg,Baseline 1,Fixed threshold 127,0.05745999999362539
-image_190.jpg,Baseline 1,Connected-component measurement,6.198773999983587
+image_190.jpg,Baseline 1,Fixed threshold 127,0.041899969801306725
+image_190.jpg,Baseline 1,Connected-component measurement,11.42330002039671
 image_289.jpg,Baseline 1,Grayscale input,0.0
-image_289.jpg,Baseline 1,Fixed threshold 127,0.019780000002356246
-image_289.jpg,Baseline 1,Connected-component measurement,2.8135969999993904
+image_289.jpg,Baseline 1,Fixed threshold 127,0.03759999526664615
+image_289.jpg,Baseline 1,Connected-component measurement,3.9160000160336494
 image_221.jpg,Baseline 1,Grayscale input,0.0
-image_221.jpg,Baseline 1,Fixed threshold 127,0.017490000004727335
-image_221.jpg,Baseline 1,Connected-component measurement,4.864341999990529
+image_221.jpg,Baseline 1,Fixed threshold 127,0.03739999374374747
+image_221.jpg,Baseline 1,Connected-component measurement,6.541799986734986
 image_006.jpg,Baseline 1,Grayscale input,0.0
-image_006.jpg,Baseline 1,Fixed threshold 127,0.017640000010032963
-image_006.jpg,Baseline 1,Connected-component measurement,2.626496000004863
+image_006.jpg,Baseline 1,Fixed threshold 127,0.03649998689070344
+image_006.jpg,Baseline 1,Connected-component measurement,3.4834000398404896
 image_086.jpg,Baseline 1,Grayscale input,0.0
-image_086.jpg,Baseline 1,Fixed threshold 127,0.01628999999070402
-image_086.jpg,Baseline 1,Connected-component measurement,6.66946499998744
+image_086.jpg,Baseline 1,Fixed threshold 127,0.03659998765215278
+image_086.jpg,Baseline 1,Connected-component measurement,18.36440002080053
 image_296.jpg,Baseline 1,Grayscale input,0.0
-image_296.jpg,Baseline 1,Fixed threshold 127,0.02398000000880529
-image_296.jpg,Baseline 1,Connected-component measurement,5.906683000006296
+image_296.jpg,Baseline 1,Fixed threshold 127,0.057699973694980145
+image_296.jpg,Baseline 1,Connected-component measurement,9.920999989844859
 image_079.jpg,Baseline 1,Grayscale input,0.0
-image_079.jpg,Baseline 1,Fixed threshold 127,0.020489999997153063
-image_079.jpg,Baseline 1,Connected-component measurement,3.0713379999838253
+image_079.jpg,Baseline 1,Fixed threshold 127,0.03609998384490609
+image_079.jpg,Baseline 1,Connected-component measurement,4.336800018791109
 image_115.jpg,Baseline 1,Grayscale input,0.0
-image_115.jpg,Baseline 1,Fixed threshold 127,0.019880000024841138
-image_115.jpg,Baseline 1,Connected-component measurement,1.9168639999804782
+image_115.jpg,Baseline 1,Fixed threshold 127,0.03749999450519681
+image_115.jpg,Baseline 1,Connected-component measurement,1.9656000076793134
 image_171.jpg,Baseline 1,Grayscale input,0.0
-image_171.jpg,Baseline 1,Fixed threshold 127,0.022239999992734738
-image_171.jpg,Baseline 1,Connected-component measurement,3.3723080000243044
+image_171.jpg,Baseline 1,Fixed threshold 127,0.03620004281401634
+image_171.jpg,Baseline 1,Connected-component measurement,4.793600004632026
 image_124.jpg,Baseline 1,Grayscale input,0.0
-image_124.jpg,Baseline 1,Fixed threshold 127,0.019189999989066564
-image_124.jpg,Baseline 1,Connected-component measurement,2.6296160000072177
+image_124.jpg,Baseline 1,Fixed threshold 127,0.03920000744983554
+image_124.jpg,Baseline 1,Connected-component measurement,4.0969999972730875
 image_104.jpg,Baseline 1,Grayscale input,0.0
-image_104.jpg,Baseline 1,Fixed threshold 127,0.02063000002294757
-image_104.jpg,Baseline 1,Connected-component measurement,11.842967000006865
+image_104.jpg,Baseline 1,Fixed threshold 127,0.037699996028095484
+image_104.jpg,Baseline 1,Connected-component measurement,29.794600035529584
 image_091.jpg,Baseline 1,Grayscale input,0.0
-image_091.jpg,Baseline 1,Fixed threshold 127,0.020329999983914604
-image_091.jpg,Baseline 1,Connected-component measurement,2.4397560000011254
+image_091.jpg,Baseline 1,Fixed threshold 127,0.043700041715055704
+image_091.jpg,Baseline 1,Connected-component measurement,3.810799971688539
 image_200.jpg,Baseline 1,Grayscale input,0.0
-image_200.jpg,Baseline 1,Fixed threshold 127,0.018370000020695443
-image_200.jpg,Baseline 1,Connected-component measurement,6.7516860000012
+image_200.jpg,Baseline 1,Fixed threshold 127,0.05329999839887023
+image_200.jpg,Baseline 1,Connected-component measurement,14.103099994827062
 image_275.jpg,Baseline 1,Grayscale input,0.0
-image_275.jpg,Baseline 1,Fixed threshold 127,0.023429999998825224
-image_275.jpg,Baseline 1,Connected-component measurement,5.187771999999313
+image_275.jpg,Baseline 1,Fixed threshold 127,0.044199987314641476
+image_275.jpg,Baseline 1,Connected-component measurement,8.484899997711182
 image_324.jpg,Baseline 1,Grayscale input,0.0
-image_324.jpg,Baseline 1,Fixed threshold 127,0.02126999999063628
-image_324.jpg,Baseline 1,Connected-component measurement,6.1428740000053494
+image_324.jpg,Baseline 1,Fixed threshold 127,0.03749999450519681
+image_324.jpg,Baseline 1,Connected-component measurement,13.822700013406575
 image_207.jpg,Baseline 1,Grayscale input,0.0
-image_207.jpg,Baseline 1,Fixed threshold 127,0.017070000012608944
-image_207.jpg,Baseline 1,Connected-component measurement,4.630430000020169
+image_207.jpg,Baseline 1,Fixed threshold 127,0.03649998689070344
+image_207.jpg,Baseline 1,Connected-component measurement,11.085800011642277
 image_088.jpg,Baseline 1,Grayscale input,0.0
-image_088.jpg,Baseline 1,Fixed threshold 127,0.022300000011910015
-image_088.jpg,Baseline 1,Connected-component measurement,5.0665119999848685
+image_088.jpg,Baseline 1,Fixed threshold 127,0.0371999922208488
+image_088.jpg,Baseline 1,Connected-component measurement,9.627999970689416
 image_222.jpg,Baseline 1,Grayscale input,0.0
-image_222.jpg,Baseline 1,Fixed threshold 127,0.016420000008565694
-image_222.jpg,Baseline 1,Connected-component measurement,4.943932000003315
+image_222.jpg,Baseline 1,Fixed threshold 127,0.03749999450519681
+image_222.jpg,Baseline 1,Connected-component measurement,6.918800005223602
 image_143.jpg,Baseline 1,Grayscale input,0.0
-image_143.jpg,Baseline 1,Fixed threshold 127,0.019800000018221908
-image_143.jpg,Baseline 1,Connected-component measurement,3.3488480000016807
+image_143.jpg,Baseline 1,Fixed threshold 127,0.03860000288113952
+image_143.jpg,Baseline 1,Connected-component measurement,5.226199980825186
 image_112.jpg,Baseline 1,Grayscale input,0.0
-image_112.jpg,Baseline 1,Fixed threshold 127,0.02120999999988271
-image_112.jpg,Baseline 1,Connected-component measurement,6.28761400000144
+image_112.jpg,Baseline 1,Fixed threshold 127,0.03670004662126303
+image_112.jpg,Baseline 1,Connected-component measurement,13.363600010052323
 image_350.jpg,Baseline 1,Grayscale input,0.0
-image_350.jpg,Baseline 1,Fixed threshold 127,0.021820000000616346
-image_350.jpg,Baseline 1,Connected-component measurement,4.1998989999854075
+image_350.jpg,Baseline 1,Fixed threshold 127,0.036699988413602114
+image_350.jpg,Baseline 1,Connected-component measurement,4.749799962155521
 image_278.jpg,Baseline 1,Grayscale input,0.0
-image_278.jpg,Baseline 1,Fixed threshold 127,0.021559999993314705
-image_278.jpg,Baseline 1,Connected-component measurement,2.4431160000233376
+image_278.jpg,Baseline 1,Fixed threshold 127,0.039000005926936865
+image_278.jpg,Baseline 1,Connected-component measurement,2.912099997047335
 image_345.jpg,Baseline 1,Grayscale input,0.0
-image_345.jpg,Baseline 1,Fixed threshold 127,0.020559999995839462
-image_345.jpg,Baseline 1,Connected-component measurement,4.969410999990487
+image_345.jpg,Baseline 1,Fixed threshold 127,0.0371999922208488
+image_345.jpg,Baseline 1,Connected-component measurement,9.83629998518154
 image_188.jpg,Baseline 1,Grayscale input,0.0
-image_188.jpg,Baseline 1,Fixed threshold 127,0.021150000009129144
-image_188.jpg,Baseline 1,Connected-component measurement,4.327569999986736
+image_188.jpg,Baseline 1,Fixed threshold 127,0.03339996328577399
+image_188.jpg,Baseline 1,Connected-component measurement,3.8914000033400953
 image_066.jpg,Baseline 1,Grayscale input,0.0
-image_066.jpg,Baseline 1,Fixed threshold 127,0.02290000000471082
-image_066.jpg,Baseline 1,Connected-component measurement,2.1645349999914743
+image_066.jpg,Baseline 1,Fixed threshold 127,0.056800025049597025
+image_066.jpg,Baseline 1,Connected-component measurement,3.0339000513777137
 image_360.jpg,Baseline 1,Grayscale input,0.0
-image_360.jpg,Baseline 1,Fixed threshold 127,0.01925000000824184
-image_360.jpg,Baseline 1,Connected-component measurement,6.109584000000723
+image_360.jpg,Baseline 1,Fixed threshold 127,0.03409996861591935
+image_360.jpg,Baseline 1,Connected-component measurement,9.687500016298145
 image_100.jpg,Baseline 1,Grayscale input,0.0
-image_100.jpg,Baseline 1,Fixed threshold 127,0.022040000004608373
-image_100.jpg,Baseline 1,Connected-component measurement,3.6424390000036055
+image_100.jpg,Baseline 1,Fixed threshold 127,0.034400029107928276
+image_100.jpg,Baseline 1,Connected-component measurement,4.897399980109185
 image_072.jpg,Baseline 1,Grayscale input,0.0
-image_072.jpg,Baseline 1,Fixed threshold 127,0.021650000007866765
-image_072.jpg,Baseline 1,Connected-component measurement,3.083937000013748
+image_072.jpg,Baseline 1,Fixed threshold 127,0.036699988413602114
+image_072.jpg,Baseline 1,Connected-component measurement,3.4975999733433127
 image_340.jpg,Baseline 1,Grayscale input,0.0
-image_340.jpg,Baseline 1,Fixed threshold 127,0.023770000012746095
-image_340.jpg,Baseline 1,Connected-component measurement,5.774772999984634
+image_340.jpg,Baseline 1,Fixed threshold 127,0.03549997927621007
+image_340.jpg,Baseline 1,Connected-component measurement,8.395000011660159
 image_070.jpg,Baseline 1,Grayscale input,0.0
-image_070.jpg,Baseline 1,Fixed threshold 127,0.021229999987326664
-image_070.jpg,Baseline 1,Connected-component measurement,3.455508000001828
+image_070.jpg,Baseline 1,Fixed threshold 127,0.03920000744983554
+image_070.jpg,Baseline 1,Connected-component measurement,4.260300018358976
 image_305.jpg,Baseline 1,Grayscale input,0.0
-image_305.jpg,Baseline 1,Fixed threshold 127,0.020839999990585056
-image_305.jpg,Baseline 1,Connected-component measurement,4.102289000002202
+image_305.jpg,Baseline 1,Fixed threshold 127,0.03370002377778292
+image_305.jpg,Baseline 1,Connected-component measurement,4.393399984110147
 image_126.jpg,Baseline 1,Grayscale input,0.0
-image_126.jpg,Baseline 1,Fixed threshold 127,0.017479999996794504
-image_126.jpg,Baseline 1,Connected-component measurement,6.234624000001077
+image_126.jpg,Baseline 1,Fixed threshold 127,0.03539997851476073
+image_126.jpg,Baseline 1,Connected-component measurement,8.836499997414649
 image_178.jpg,Baseline 1,Grayscale input,0.0
-image_178.jpg,Baseline 1,Fixed threshold 127,0.022069999999985157
-image_178.jpg,Baseline 1,Connected-component measurement,7.202095999986113
+image_178.jpg,Baseline 1,Fixed threshold 127,0.03450002986937761
+image_178.jpg,Baseline 1,Connected-component measurement,11.16250001359731
 image_225.jpg,Baseline 1,Grayscale input,0.0
-image_225.jpg,Baseline 1,Fixed threshold 127,0.0215200000184268
-image_225.jpg,Baseline 1,Connected-component measurement,3.574477999990222
+image_225.jpg,Baseline 1,Fixed threshold 127,0.03290001768618822
+image_225.jpg,Baseline 1,Connected-component measurement,4.365300002973527
 image_367.jpg,Baseline 1,Grayscale input,0.0
-image_367.jpg,Baseline 1,Fixed threshold 127,0.02021000000240747
-image_367.jpg,Baseline 1,Connected-component measurement,6.31299500000182
+image_367.jpg,Baseline 1,Fixed threshold 127,0.03390002530068159
+image_367.jpg,Baseline 1,Connected-component measurement,9.931000007782131
 image_118.jpg,Baseline 1,Grayscale input,0.0
-image_118.jpg,Baseline 1,Fixed threshold 127,0.01874000000157139
-image_118.jpg,Baseline 1,Connected-component measurement,1.8927049999888368
+image_118.jpg,Baseline 1,Fixed threshold 127,0.03549997927621007
+image_118.jpg,Baseline 1,Connected-component measurement,1.7618999700061977
 image_075.jpg,Baseline 1,Grayscale input,0.0
-image_075.jpg,Baseline 1,Fixed threshold 127,0.021420000024363617
-image_075.jpg,Baseline 1,Connected-component measurement,2.001333999999133
+image_075.jpg,Baseline 1,Fixed threshold 127,0.03390002530068159
+image_075.jpg,Baseline 1,Connected-component measurement,1.8753999611362815
 image_011.jpg,Baseline 1,Grayscale input,0.0
-image_011.jpg,Baseline 1,Fixed threshold 127,0.018949999997630584
-image_011.jpg,Baseline 1,Connected-component measurement,6.301063999984535
+image_011.jpg,Baseline 1,Fixed threshold 127,0.04160002572461963
+image_011.jpg,Baseline 1,Connected-component measurement,10.929999989457428
 image_117.jpg,Baseline 1,Grayscale input,0.0
-image_117.jpg,Baseline 1,Fixed threshold 127,0.022730000011961238
-image_117.jpg,Baseline 1,Connected-component measurement,1.940714999989268
+image_117.jpg,Baseline 1,Fixed threshold 127,0.036699988413602114
+image_117.jpg,Baseline 1,Connected-component measurement,2.0164999878033996
 image_322.jpg,Baseline 1,Grayscale input,0.0
-image_322.jpg,Baseline 1,Fixed threshold 127,0.02143999998338586
-image_322.jpg,Baseline 1,Connected-component measurement,4.146450000007462
+image_322.jpg,Baseline 1,Fixed threshold 127,0.03490003291517496
+image_322.jpg,Baseline 1,Connected-component measurement,4.351300012785941
 image_158.jpg,Baseline 1,Grayscale input,0.0
-image_158.jpg,Baseline 1,Fixed threshold 127,0.019260000016174672
-image_158.jpg,Baseline 1,Connected-component measurement,3.9115890000118725
+image_158.jpg,Baseline 1,Fixed threshold 127,0.035999983083456755
+image_158.jpg,Baseline 1,Connected-component measurement,5.275200004689395
 image_064.jpg,Baseline 1,Grayscale input,0.0
-image_064.jpg,Baseline 1,Fixed threshold 127,0.02111000000581953
-image_064.jpg,Baseline 1,Connected-component measurement,5.926203000001351
+image_064.jpg,Baseline 1,Fixed threshold 127,0.03950000973418355
+image_064.jpg,Baseline 1,Connected-component measurement,9.352700028102845
 image_224.jpg,Baseline 1,Grayscale input,0.0
-image_224.jpg,Baseline 1,Fixed threshold 127,0.02064000000245869
-image_224.jpg,Baseline 1,Connected-component measurement,2.4397749999991447
+image_224.jpg,Baseline 1,Fixed threshold 127,0.03929995000362396
+image_224.jpg,Baseline 1,Connected-component measurement,2.6988000026904047
 image_002.jpg,Baseline 1,Grayscale input,0.0
-image_002.jpg,Baseline 1,Fixed threshold 127,0.016110999979446206
-image_002.jpg,Baseline 1,Connected-component measurement,3.342357000008178
+image_002.jpg,Baseline 1,Fixed threshold 127,0.034299970138818026
+image_002.jpg,Baseline 1,Connected-component measurement,3.589700034353882
 image_043.jpg,Baseline 1,Grayscale input,0.0
-image_043.jpg,Baseline 1,Fixed threshold 127,0.019049999991693767
-image_043.jpg,Baseline 1,Connected-component measurement,6.584535000001779
+image_043.jpg,Baseline 1,Fixed threshold 127,0.0391000066883862
+image_043.jpg,Baseline 1,Connected-component measurement,10.175100003834814
 image_123.jpg,Baseline 1,Grayscale input,0.0
-image_123.jpg,Baseline 1,Fixed threshold 127,0.024989999985791655
-image_123.jpg,Baseline 1,Connected-component measurement,2.3418259999914426
+image_123.jpg,Baseline 1,Fixed threshold 127,0.0371999922208488
+image_123.jpg,Baseline 1,Connected-component measurement,2.875500009395182
 image_018.jpg,Baseline 1,Grayscale input,0.0
-image_018.jpg,Baseline 1,Fixed threshold 127,0.020430000006399496
-image_018.jpg,Baseline 1,Connected-component measurement,3.1442870000262246
+image_018.jpg,Baseline 1,Fixed threshold 127,0.035299977753311396
+image_018.jpg,Baseline 1,Connected-component measurement,2.935199998319149
 image_168.jpg,Baseline 1,Grayscale input,0.0
-image_168.jpg,Baseline 1,Fixed threshold 127,0.02044999999384345
-image_168.jpg,Baseline 1,Connected-component measurement,5.907423999985895
+image_168.jpg,Baseline 1,Fixed threshold 127,0.04079996142536402
+image_168.jpg,Baseline 1,Connected-component measurement,7.487500028219074
 image_298.jpg,Baseline 1,Grayscale input,0.0
-image_298.jpg,Baseline 1,Fixed threshold 127,0.024750000022777385
-image_298.jpg,Baseline 1,Connected-component measurement,5.761352999996916
+image_298.jpg,Baseline 1,Fixed threshold 127,0.03579998156055808
+image_298.jpg,Baseline 1,Connected-component measurement,6.966200016904622
 image_310.jpg,Baseline 1,Grayscale input,0.0
-image_310.jpg,Baseline 1,Fixed threshold 127,0.020989999995890685
-image_310.jpg,Baseline 1,Connected-component measurement,3.9227290000098947
+image_310.jpg,Baseline 1,Fixed threshold 127,0.03409996861591935
+image_310.jpg,Baseline 1,Connected-component measurement,4.324199981056154
 image_077.jpg,Baseline 1,Grayscale input,0.0
-image_077.jpg,Baseline 1,Fixed threshold 127,0.019100000002936213
-image_077.jpg,Baseline 1,Connected-component measurement,9.199921999993421
+image_077.jpg,Baseline 1,Fixed threshold 127,0.03579998156055808
+image_077.jpg,Baseline 1,Connected-component measurement,12.891899968963116
 image_314.jpg,Baseline 1,Grayscale input,0.0
-image_314.jpg,Baseline 1,Fixed threshold 127,0.02218000000198117
-image_314.jpg,Baseline 1,Connected-component measurement,3.3180080000079215
+image_314.jpg,Baseline 1,Fixed threshold 127,0.03560003824532032
+image_314.jpg,Baseline 1,Connected-component measurement,3.5387000534683466
 image_297.jpg,Baseline 1,Grayscale input,0.0
-image_297.jpg,Baseline 1,Fixed threshold 127,0.021950000018478022
-image_297.jpg,Baseline 1,Connected-component measurement,5.773483000012902
+image_297.jpg,Baseline 1,Fixed threshold 127,0.03309996100142598
+image_297.jpg,Baseline 1,Connected-component measurement,8.90010001603514
 image_209.jpg,Baseline 1,Grayscale input,0.0
-image_209.jpg,Baseline 1,Fixed threshold 127,0.017869999993536112
-image_209.jpg,Baseline 1,Connected-component measurement,5.748573000005308
+image_209.jpg,Baseline 1,Fixed threshold 127,0.033999967854470015
+image_209.jpg,Baseline 1,Connected-component measurement,8.403099956922233
 image_326.jpg,Baseline 1,Grayscale input,0.0
-image_326.jpg,Baseline 1,Fixed threshold 127,0.02305999998952757
-image_326.jpg,Baseline 1,Connected-component measurement,4.934082000005446
+image_326.jpg,Baseline 1,Fixed threshold 127,0.035999983083456755
+image_326.jpg,Baseline 1,Connected-component measurement,7.10129999788478
 image_032.jpg,Baseline 1,Grayscale input,0.0
-image_032.jpg,Baseline 1,Fixed threshold 127,0.019350000002305023
-image_032.jpg,Baseline 1,Connected-component measurement,7.2416369999928065
+image_032.jpg,Baseline 1,Fixed threshold 127,0.032100011594593525
+image_032.jpg,Baseline 1,Connected-component measurement,9.569399990141392
 image_130.jpg,Baseline 1,Grayscale input,0.0
-image_130.jpg,Baseline 1,Fixed threshold 127,0.02184999999599313
-image_130.jpg,Baseline 1,Connected-component measurement,4.772330999998076
+image_130.jpg,Baseline 1,Fixed threshold 127,0.03289995947852731
+image_130.jpg,Baseline 1,Connected-component measurement,6.662299972958863
 image_332.jpg,Baseline 1,Grayscale input,0.0
-image_332.jpg,Baseline 1,Fixed threshold 127,0.022209999997357954
-image_332.jpg,Baseline 1,Connected-component measurement,7.593926999987843
+image_332.jpg,Baseline 1,Fixed threshold 127,0.03350002225488424
+image_332.jpg,Baseline 1,Connected-component measurement,10.250899998936802
 image_106.jpg,Baseline 1,Grayscale input,0.0
-image_106.jpg,Baseline 1,Fixed threshold 127,0.020330000012336313
-image_106.jpg,Baseline 1,Connected-component measurement,7.967688000007911
+image_106.jpg,Baseline 1,Fixed threshold 127,0.03330002073198557
+image_106.jpg,Baseline 1,Connected-component measurement,12.974100012797862
 image_291.jpg,Baseline 1,Grayscale input,0.0
-image_291.jpg,Baseline 1,Fixed threshold 127,0.020559999995839462
-image_291.jpg,Baseline 1,Connected-component measurement,6.66115600000694
+image_291.jpg,Baseline 1,Fixed threshold 127,0.033100019209086895
+image_291.jpg,Baseline 1,Connected-component measurement,8.968600013758987
 image_268.jpg,Baseline 1,Grayscale input,0.0
-image_268.jpg,Baseline 1,Fixed threshold 127,0.020520000020951557
-image_268.jpg,Baseline 1,Connected-component measurement,4.1537500000004
+image_268.jpg,Baseline 1,Fixed threshold 127,0.03270001616328955
+image_268.jpg,Baseline 1,Connected-component measurement,4.415000032167882
 image_213.jpg,Baseline 1,Grayscale input,0.0
-image_213.jpg,Baseline 1,Fixed threshold 127,0.02088099998331927
-image_213.jpg,Baseline 1,Connected-component measurement,6.252074000002494
+image_213.jpg,Baseline 1,Fixed threshold 127,0.03370002377778292
+image_213.jpg,Baseline 1,Connected-component measurement,8.783299999777228
 image_044.jpg,Baseline 1,Grayscale input,0.0
-image_044.jpg,Baseline 1,Fixed threshold 127,0.022130000019160434
-image_044.jpg,Baseline 1,Connected-component measurement,4.320820000003778
+image_044.jpg,Baseline 1,Fixed threshold 127,0.04880002234131098
+image_044.jpg,Baseline 1,Connected-component measurement,5.606899969279766
 image_354.jpg,Baseline 1,Grayscale input,0.0
-image_354.jpg,Baseline 1,Fixed threshold 127,0.01860000000419859
-image_354.jpg,Baseline 1,Connected-component measurement,4.862911000003578
+image_354.jpg,Baseline 1,Fixed threshold 127,0.03200001083314419
+image_354.jpg,Baseline 1,Connected-component measurement,3.203700005542487
 image_161.jpg,Baseline 1,Grayscale input,0.0
-image_161.jpg,Baseline 1,Fixed threshold 127,0.019909999991796212
-image_161.jpg,Baseline 1,Connected-component measurement,3.41562799999906
+image_161.jpg,Baseline 1,Fixed threshold 127,0.03379996633157134
+image_161.jpg,Baseline 1,Connected-component measurement,3.4184999531134963
 image_318.jpg,Baseline 1,Grayscale input,0.0
-image_318.jpg,Baseline 1,Fixed threshold 127,0.02094999999258107
-image_318.jpg,Baseline 1,Connected-component measurement,5.89542399998777
+image_318.jpg,Baseline 1,Fixed threshold 127,0.03250001464039087
+image_318.jpg,Baseline 1,Connected-component measurement,8.280200010631233
 image_058.jpg,Baseline 1,Grayscale input,0.0
-image_058.jpg,Baseline 1,Fixed threshold 127,0.020690000013701138
-image_058.jpg,Baseline 1,Connected-component measurement,5.6867229999966185
+image_058.jpg,Baseline 1,Fixed threshold 127,0.036699988413602114
+image_058.jpg,Baseline 1,Connected-component measurement,58.97779995575547
 image_280.jpg,Baseline 1,Grayscale input,0.0
-image_280.jpg,Baseline 1,Fixed threshold 127,0.020519999992529847
-image_280.jpg,Baseline 1,Connected-component measurement,5.098040999996556
+image_280.jpg,Baseline 1,Fixed threshold 127,0.03309996100142598
+image_280.jpg,Baseline 1,Connected-component measurement,5.957899964414537
 image_024.jpg,Baseline 1,Grayscale input,0.0
-image_024.jpg,Baseline 1,Fixed threshold 127,0.021730000014485995
-image_024.jpg,Baseline 1,Connected-component measurement,3.652988000027335
+image_024.jpg,Baseline 1,Fixed threshold 127,0.03609998384490609
+image_024.jpg,Baseline 1,Connected-component measurement,4.357600002549589
 image_273.jpg,Baseline 1,Grayscale input,0.0
-image_273.jpg,Baseline 1,Fixed threshold 127,0.02072000000907792
-image_273.jpg,Baseline 1,Connected-component measurement,4.36271999998894
+image_273.jpg,Baseline 1,Fixed threshold 127,0.0323000131174922
+image_273.jpg,Baseline 1,Connected-component measurement,5.369599966797978
 image_016.jpg,Baseline 1,Grayscale input,0.0
-image_016.jpg,Baseline 1,Fixed threshold 127,0.023449999986269177
-image_016.jpg,Baseline 1,Connected-component measurement,6.1247540000124445
+image_016.jpg,Baseline 1,Fixed threshold 127,0.09849999332800508
+image_016.jpg,Baseline 1,Connected-component measurement,8.18579999031499
 image_317.jpg,Baseline 1,Grayscale input,0.0
-image_317.jpg,Baseline 1,Fixed threshold 127,0.02120999999988271
-image_317.jpg,Baseline 1,Connected-component measurement,3.225958000001583
+image_317.jpg,Baseline 1,Fixed threshold 127,0.03940000897273421
+image_317.jpg,Baseline 1,Connected-component measurement,3.798399993684143
 image_110.jpg,Baseline 1,Grayscale input,0.0
-image_110.jpg,Baseline 1,Fixed threshold 127,0.019780000002356246
-image_110.jpg,Baseline 1,Connected-component measurement,3.628259000009848
+image_110.jpg,Baseline 1,Fixed threshold 127,0.10030000703409314
+image_110.jpg,Baseline 1,Connected-component measurement,4.45230002515018
 image_138.jpg,Baseline 1,Grayscale input,0.0
-image_138.jpg,Baseline 1,Fixed threshold 127,0.019100000002936213
-image_138.jpg,Baseline 1,Connected-component measurement,5.968504000009034
+image_138.jpg,Baseline 1,Fixed threshold 127,0.03379996633157134
+image_138.jpg,Baseline 1,Connected-component measurement,5.762099986895919
 image_191.jpg,Baseline 1,Grayscale input,0.0
-image_191.jpg,Baseline 1,Fixed threshold 127,0.023279999993519596
-image_191.jpg,Baseline 1,Connected-component measurement,6.992246000010027
+image_191.jpg,Baseline 1,Fixed threshold 127,0.034800032153725624
+image_191.jpg,Baseline 1,Connected-component measurement,8.884500013664365
 image_288.jpg,Baseline 1,Grayscale input,0.0
-image_288.jpg,Baseline 1,Fixed threshold 127,0.020499999976664185
-image_288.jpg,Baseline 1,Connected-component measurement,2.972616999983302
+image_288.jpg,Baseline 1,Fixed threshold 127,0.10000000474974513
+image_288.jpg,Baseline 1,Connected-component measurement,2.56910000462085
 image_017.jpg,Baseline 1,Grayscale input,0.0
-image_017.jpg,Baseline 1,Fixed threshold 127,0.020769999991898658
-image_017.jpg,Baseline 1,Connected-component measurement,6.042314000012539
+image_017.jpg,Baseline 1,Fixed threshold 127,0.09769998723641038
+image_017.jpg,Baseline 1,Connected-component measurement,8.945200010202825
 image_301.jpg,Baseline 1,Grayscale input,0.0
-image_301.jpg,Baseline 1,Fixed threshold 127,0.03162999999517524
-image_301.jpg,Baseline 1,Connected-component measurement,6.386524999982157
+image_301.jpg,Baseline 1,Fixed threshold 127,0.0342000275850296
+image_301.jpg,Baseline 1,Connected-component measurement,7.505099987611175
 image_241.jpg,Baseline 1,Grayscale input,0.0
-image_241.jpg,Baseline 1,Fixed threshold 127,0.022969999974975508
-image_241.jpg,Baseline 1,Connected-component measurement,4.120749999998452
+image_241.jpg,Baseline 1,Fixed threshold 127,0.03960001049563289
+image_241.jpg,Baseline 1,Connected-component measurement,5.25819999165833
 image_111.jpg,Baseline 1,Grayscale input,0.0
-image_111.jpg,Baseline 1,Fixed threshold 127,0.021299999986013063
-image_111.jpg,Baseline 1,Connected-component measurement,5.349512999998751
+image_111.jpg,Baseline 1,Fixed threshold 127,0.03349996404722333
+image_111.jpg,Baseline 1,Connected-component measurement,7.220299972686917
 image_196.jpg,Baseline 1,Grayscale input,0.0
-image_196.jpg,Baseline 1,Fixed threshold 127,0.0217699999893739
-image_196.jpg,Baseline 1,Connected-component measurement,5.639923000018143
+image_196.jpg,Baseline 1,Fixed threshold 127,0.03400002606213093
+image_196.jpg,Baseline 1,Connected-component measurement,6.683899962808937
 image_035.jpg,Baseline 1,Grayscale input,0.0
-image_035.jpg,Baseline 1,Fixed threshold 127,0.023129999988213967
-image_035.jpg,Baseline 1,Connected-component measurement,7.171326999980465
+image_035.jpg,Baseline 1,Fixed threshold 127,0.1002000062726438
+image_035.jpg,Baseline 1,Connected-component measurement,8.210500003769994
 image_287.jpg,Baseline 1,Grayscale input,0.0
-image_287.jpg,Baseline 1,Fixed threshold 127,0.026121000018974883
-image_287.jpg,Baseline 1,Connected-component measurement,4.217729000004056
+image_287.jpg,Baseline 1,Fixed threshold 127,0.033400021493434906
+image_287.jpg,Baseline 1,Connected-component measurement,3.9281000499613583
 image_315.jpg,Baseline 1,Grayscale input,0.0
-image_315.jpg,Baseline 1,Fixed threshold 127,0.02217000002247005
-image_315.jpg,Baseline 1,Connected-component measurement,7.215027000000873
+image_315.jpg,Baseline 1,Fixed threshold 127,0.03250001464039087
+image_315.jpg,Baseline 1,Connected-component measurement,9.849200025200844
 image_036.jpg,Baseline 1,Grayscale input,0.0
-image_036.jpg,Baseline 1,Fixed threshold 127,0.022400000005973197
-image_036.jpg,Baseline 1,Connected-component measurement,6.380874999990738
+image_036.jpg,Baseline 1,Fixed threshold 127,0.03490003291517496
+image_036.jpg,Baseline 1,Connected-component measurement,8.684300002641976
 image_334.jpg,Baseline 1,Grayscale input,0.0
-image_334.jpg,Baseline 1,Fixed threshold 127,0.021809999992683515
-image_334.jpg,Baseline 1,Connected-component measurement,5.200222000013355
+image_334.jpg,Baseline 1,Fixed threshold 127,0.032800016924738884
+image_334.jpg,Baseline 1,Connected-component measurement,5.614299967419356
 image_183.jpg,Baseline 1,Grayscale input,0.0
-image_183.jpg,Baseline 1,Fixed threshold 127,0.022039999976186664
-image_183.jpg,Baseline 1,Connected-component measurement,4.324199999985012
+image_183.jpg,Baseline 1,Fixed threshold 127,0.0344999716617167
+image_183.jpg,Baseline 1,Connected-component measurement,4.677199991419911
 image_050.jpg,Baseline 1,Grayscale input,0.0
-image_050.jpg,Baseline 1,Fixed threshold 127,0.021900000007235576
-image_050.jpg,Baseline 1,Connected-component measurement,2.9861960000232557
+image_050.jpg,Baseline 1,Fixed threshold 127,0.32430002465844154
+image_050.jpg,Baseline 1,Connected-component measurement,28.186700015794486
 image_007.jpg,Baseline 1,Grayscale input,0.0
-image_007.jpg,Baseline 1,Fixed threshold 127,0.025480000005018155
-image_007.jpg,Baseline 1,Connected-component measurement,4.679930999998305
+image_007.jpg,Baseline 1,Fixed threshold 127,0.13480003690347075
+image_007.jpg,Baseline 1,Connected-component measurement,8.169699984136969
 image_103.jpg,Baseline 1,Grayscale input,0.0
-image_103.jpg,Baseline 1,Fixed threshold 127,0.021879999991369914
-image_103.jpg,Baseline 1,Connected-component measurement,7.560127999994393
+image_103.jpg,Baseline 1,Fixed threshold 127,0.03689998993650079
+image_103.jpg,Baseline 1,Connected-component measurement,14.958399988245219
 image_176.jpg,Baseline 1,Grayscale input,0.0
-image_176.jpg,Baseline 1,Fixed threshold 127,0.022690000008651623
-image_176.jpg,Baseline 1,Connected-component measurement,7.722387999990588
+image_176.jpg,Baseline 1,Fixed threshold 127,0.04799995804205537
+image_176.jpg,Baseline 1,Connected-component measurement,16.910100006498396
 image_140.jpg,Baseline 1,Grayscale input,0.0
-image_140.jpg,Baseline 1,Fixed threshold 127,0.02248999999210355
-image_140.jpg,Baseline 1,Connected-component measurement,4.588160999986712
+image_140.jpg,Baseline 1,Fixed threshold 127,0.043199979700148106
+image_140.jpg,Baseline 1,Connected-component measurement,8.986700035165995
 image_366.jpg,Baseline 1,Grayscale input,0.0
-image_366.jpg,Baseline 1,Fixed threshold 127,0.028841000016655016
-image_366.jpg,Baseline 1,Connected-component measurement,6.443373999985624
+image_366.jpg,Baseline 1,Fixed threshold 127,0.041199964471161366
+image_366.jpg,Baseline 1,Connected-component measurement,11.358099989593029
 image_042.jpg,Baseline 1,Grayscale input,0.0
-image_042.jpg,Baseline 1,Fixed threshold 127,0.024569999993673264
-image_042.jpg,Baseline 1,Connected-component measurement,7.373856999976169
+image_042.jpg,Baseline 1,Fixed threshold 127,0.03860000288113952
+image_042.jpg,Baseline 1,Connected-component measurement,11.102500022388995
 image_023.jpg,Baseline 1,Grayscale input,0.0
-image_023.jpg,Baseline 1,Fixed threshold 127,0.021979999985433096
-image_023.jpg,Baseline 1,Connected-component measurement,5.78575299999784
+image_023.jpg,Baseline 1,Fixed threshold 127,0.09839999256655574
+image_023.jpg,Baseline 1,Connected-component measurement,7.562700018752366
 image_276.jpg,Baseline 1,Grayscale input,0.0
-image_276.jpg,Baseline 1,Fixed threshold 127,0.02218000000198117
-image_276.jpg,Baseline 1,Connected-component measurement,5.302201999995759
+image_276.jpg,Baseline 1,Fixed threshold 127,0.0323000131174922
+image_276.jpg,Baseline 1,Connected-component measurement,6.311699980869889
 image_164.jpg,Baseline 1,Grayscale input,0.0
-image_164.jpg,Baseline 1,Fixed threshold 127,0.026300000001810986
-image_164.jpg,Baseline 1,Connected-component measurement,3.933418999992
+image_164.jpg,Baseline 1,Fixed threshold 127,0.09699998190626502
+image_164.jpg,Baseline 1,Connected-component measurement,4.377999983262271
 image_321.jpg,Baseline 1,Grayscale input,0.0
-image_321.jpg,Baseline 1,Fixed threshold 127,0.021629999992001103
-image_321.jpg,Baseline 1,Connected-component measurement,5.849813999986964
+image_321.jpg,Baseline 1,Fixed threshold 127,0.0971999834291637
+image_321.jpg,Baseline 1,Connected-component measurement,11.097599985077977
 image_304.jpg,Baseline 1,Grayscale input,0.0
-image_304.jpg,Baseline 1,Fixed threshold 127,0.03752000000645239
-image_304.jpg,Baseline 1,Connected-component measurement,7.044655999976612
+image_304.jpg,Baseline 1,Fixed threshold 127,0.056800025049597025
+image_304.jpg,Baseline 1,Connected-component measurement,9.25989996176213
 image_114.jpg,Baseline 1,Grayscale input,0.0
-image_114.jpg,Baseline 1,Fixed threshold 127,0.023190000007389244
-image_114.jpg,Baseline 1,Connected-component measurement,2.051524999984622
+image_114.jpg,Baseline 1,Fixed threshold 127,0.06769999163225293
+image_114.jpg,Baseline 1,Connected-component measurement,2.4208000395447016
 image_238.jpg,Baseline 1,Grayscale input,0.0
-image_238.jpg,Baseline 1,Fixed threshold 127,0.0218399999880603
-image_238.jpg,Baseline 1,Connected-component measurement,5.990403999987848
+image_238.jpg,Baseline 1,Fixed threshold 127,0.04800001624971628
+image_238.jpg,Baseline 1,Connected-component measurement,9.807599999476224
 image_015.jpg,Baseline 1,Grayscale input,0.0
-image_015.jpg,Baseline 1,Fixed threshold 127,0.022650000005342008
-image_015.jpg,Baseline 1,Connected-component measurement,6.93975599997998
+image_015.jpg,Baseline 1,Fixed threshold 127,0.03880000440403819
+image_015.jpg,Baseline 1,Connected-component measurement,9.015999967232347
 image_142.jpg,Baseline 1,Grayscale input,0.0
-image_142.jpg,Baseline 1,Fixed threshold 127,0.022700000016584454
-image_142.jpg,Baseline 1,Connected-component measurement,4.556580999974358
+image_142.jpg,Baseline 1,Fixed threshold 127,0.04420004552230239
+image_142.jpg,Baseline 1,Connected-component measurement,6.3858000212349
 image_195.jpg,Baseline 1,Grayscale input,0.0
-image_195.jpg,Baseline 1,Fixed threshold 127,0.021339999989322678
-image_195.jpg,Baseline 1,Connected-component measurement,7.704437999990432
+image_195.jpg,Baseline 1,Fixed threshold 127,0.10329997166991234
+image_195.jpg,Baseline 1,Connected-component measurement,12.158799974713475
 image_037.jpg,Baseline 1,Grayscale input,0.0
-image_037.jpg,Baseline 1,Fixed threshold 127,0.024740000014844554
-image_037.jpg,Baseline 1,Connected-component measurement,3.8284690000125465
+image_037.jpg,Baseline 1,Fixed threshold 127,0.03400002606213093
+image_037.jpg,Baseline 1,Connected-component measurement,4.491399973630905
 image_098.jpg,Baseline 1,Grayscale input,0.0
-image_098.jpg,Baseline 1,Fixed threshold 127,0.0209600000005139
-image_098.jpg,Baseline 1,Connected-component measurement,7.100876000009748
+image_098.jpg,Baseline 1,Fixed threshold 127,0.03430002834647894
+image_098.jpg,Baseline 1,Connected-component measurement,9.854600008111447
 image_137.jpg,Baseline 1,Grayscale input,0.0
-image_137.jpg,Baseline 1,Fixed threshold 127,0.023440000006758055
-image_137.jpg,Baseline 1,Connected-component measurement,5.051660999981777
+image_137.jpg,Baseline 1,Fixed threshold 127,0.03330002073198557
+image_137.jpg,Baseline 1,Connected-component measurement,4.674199968576431
