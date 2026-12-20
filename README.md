@@ -169,7 +169,6 @@ Final-Project-Image/
 │   │   └── run_required_experiments.py
 │   └── results/
 │       ├── analysis/
-│       ├── colab/
 │       ├── compression/
 │       ├── evaluation/
 │       │   └── failures/
@@ -177,10 +176,11 @@ Final-Project-Image/
 │       ├── metadata/
 │       └── robustness/
 │
-├── Milestone 1 _Image.pdf
-├── Milestone 2 _Image.pdf
-├── Milestone 3 _Image.pdf
-├── Milestone 4 _Image.pdf
+├── Milestone/
+│   ├── Milestone 1 _Image.pdf
+│   ├── Milestone 2 _Image.pdf
+│   ├── Milestone 3 _Image.pdf
+│   └── Milestone 4 _Image.pdf
 |
 ├── notebooks/
 │   ├── 01_image_analysis.ipynb
@@ -428,10 +428,7 @@ python -m experiments.scripts.benchmark_colab
 ```
 
 The benchmark runs the frozen method in `configs/final.json` over all 114 Test
-images; it does not tune parameters. It saves total wall time and per-image timing
-to `experiments/results/colab/colab_feasibility_benchmark.json` and
-`experiments/results/colab/colab_feasibility_per_image.csv`. It marks local runs as non-Colab
-evidence; use `--allow-local` only for a local comparison.
+images; it does not tune parameters.
 
 ## 10. Running Tests
 
