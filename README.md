@@ -187,7 +187,9 @@ Final-Project-Image/
 │   └── 02_results.ipynb
 │
 ├── report/
-│
+│   ├── CSE281_Final_Report_Concrete_Crack_final.pdf
+│   └── Millstone5-Slides-Concrete-Crack-Detection.pptx
+|
 ├── tests/
 │   ├── test_src_smoke.py
 │   ├── test_pipeline.py
