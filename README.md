@@ -188,7 +188,8 @@ Final-Project-Image/
 │
 ├── report/
 │   ├── CSE281_Final_Report_Concrete_Crack_final.pdf
-│   └── Millstone5-Slides-Concrete-Crack-Detection.pptx
+│   ├── Millstone5-Slides-Concrete-Crack-Detection.pptx
+│   └── SUBMISSION_LINKS.md
 |
 ├── tests/
 │   ├── test_src_smoke.py
@@ -467,6 +468,7 @@ that command is the source of record: the notebook writes its own copies under
 `experiments/results/notebook/` so it never overwrites them.
 - The dataset download script checks whether the dataset is already available before downloading it again.
 
+
 ## 13. Team and Course Information
 
 **Course:** CSE281 - Digital Image Processing
@@ -486,3 +488,13 @@ that command is the source of record: the notebook writes its own copies under
 ## Project Repository
 
 https://github.com/abdelrahmanwaer75-alt/Final-Project-Image
+
+## Final Submission
+
+The final project report, presentation slides, and demonstration video link are available in the `report/` directory.
+
+- [Final Technical Report](report/CSE281_Final_Report_Concrete_Crack_final.pdf)
+- [Presentation Slides](report/Millstone5-Slides-Concrete-Crack-Detection.pptx)
+- [Demo Video and Submission Links](report/SUBMISSION_LINKS.md)
+
+Final Version: v1.0
