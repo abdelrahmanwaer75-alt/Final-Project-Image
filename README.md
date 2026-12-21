@@ -187,8 +187,8 @@ Final-Project-Image/
 │   └── 02_results.ipynb
 │
 ├── report/
-│   ├── CSE281_Final_Report_Concrete_Crack_final.pdf
-│   ├── Millstone5-Slides-Concrete-Crack-Detection.pptx
+│   ├── CSE281_Technical Report.pdf
+│   ├── MPresentation.pptx
 │   └── SUBMISSION_LINKS.md
 |
 ├── tests/
@@ -493,8 +493,8 @@ https://github.com/abdelrahmanwaer75-alt/Final-Project-Image
 
 The final project report, presentation slides, and demonstration video link are available in the `report/` directory.
 
-- [Final Technical Report](report/CSE281_Final_Report_Concrete_Crack_final.pdf)
-- [Presentation Slides](report/Millstone5-Slides-Concrete-Crack-Detection.pptx)
+- [Final Technical Report](report/CSE281_Technical%20Report.pdf)
+- [Presentation Slides](report/Presentation.pptx)
 - [Demo Video and Submission Links](report/SUBMISSION_LINKS.md)
 
 Final Version: v1.0
