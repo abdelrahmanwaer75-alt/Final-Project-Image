@@ -188,7 +188,7 @@ Final-Project-Image/
 │
 ├── report/
 │   ├── CSE281_Technical Report.pdf
-│   ├── MPresentation.pptx
+│   ├── Presentation.pptx
 │   └── SUBMISSION_LINKS.md
 |
 ├── tests/
@@ -389,6 +389,8 @@ then evaluates the held-out Test split. It saves the unified run log, parameter
 sweeps, per-image results, mean and standard deviation, best and worst images,
 failure examples and stage timings under the matching subfolders in `experiments/results/`, and writes the selected
 parameters to `configs/final.json`.
+The unified run log is saved to `experiments/results/metadata/experiment_log.csv`,
+with a JSON copy at `experiments/results/metadata/experiment_log.json`.
 The same run compares point and directional line masks, Canny before and after
 edge linking, and a rasterized Hough-line mask against Development ground truth;
 per-method IoU is saved in `experiments/results/analysis/edge_methods/point_line_edge_comparison.csv`.
